@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Arsen Bekeshov</title>
+  <meta name="description" content="Hobbies, extracurricular activities, achievements and future plans of Arsen Bekeshov.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js"></script>
+</head>
+<body data-page="about">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" data-i18n="brand">Arsen Bekeshov</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span data-i18n="nav.menu">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
+        <ul>
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="education.html" data-i18n="nav.education">Education</a></li>
+          <li><a href="projects.html" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="about.html" aria-current="page" data-i18n="nav.about">About</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-lang-btn="kk" lang="kk" aria-pressed="false">ҚАЗ</button>
+        <button type="button" data-lang-btn="ru" lang="ru" aria-pressed="false">РУС</button>
+        <button type="button" data-lang-btn="en" lang="en" aria-pressed="true">ENG</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+    <h1 data-i18n="about.title">About me</h1>
+
+    <div class="cards">
+      <section class="card" aria-labelledby="hobbies-title">
+        <h2 id="hobbies-title" data-i18n="about.hobbies.title">Hobbies and interests</h2>
+        <ul class="dash-list">
+          <li data-i18n="about.hobbies.gym">Gym: regular strength training keeps me disciplined and focused.</li>
+          <li data-i18n="about.hobbies.games">Competitive multiplayer games: they teach teamwork, quick decisions and learning from losses.</li>
+          <li data-i18n="about.hobbies.ai">Exploring AI: I test new models and agent tools and use the best ones in my projects.</li>
+        </ul>
+      </section>
+      <section class="card" aria-labelledby="extra-title">
+        <h2 id="extra-title" data-i18n="about.extra.title">Extracurricular activities</h2>
+        <ul class="dash-list">
+          <li data-i18n="about.extra.hack">Took part in the More Than A Hack 2027 hackathon with a football possession-detection solution.</li>
+          <li data-i18n="about.extra.free">Freelance development and the AID startup alongside my studies.</li>
+          <li data-i18n="about.extra.teach">Taught English and prepared students for IELTS and UNT (2024).</li>
+        </ul>
+      </section>
+      <section class="card" aria-labelledby="ach-title">
+        <h2 id="ach-title" data-i18n="about.ach.title">Achievements</h2>
+        <ul class="dash-list">
+          <li data-i18n="about.ach.ielts">IELTS overall band 7.0</li>
+          <li data-i18n="about.ach.huawei">Huawei course certificate: Intelligent Cloud and Data Processing</li>
+          <li data-i18n="about.ach.bots">My grades bots are used by more than 200 KBTU students</li>
+        </ul>
+      </section>
+      <section class="card" aria-labelledby="plans-title">
+        <h2 id="plans-title" data-i18n="about.plans.title">Future plans</h2>
+        <ul class="dash-list">
+          <li data-i18n="about.plans.text1">Graduate from KBTU in 2028 with a strong portfolio in AI and backend development.</li>
+          <li data-i18n="about.plans.text2">Work as an AI engineer for international companies, remotely or abroad, helping businesses put AI to real use.</li>
+          <li data-i18n="about.plans.text3">Keep growing AID into a product that small businesses in Kazakhstan rely on.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><span data-i18n="footer.copy">© 2026 Arsen Bekeshov</span> · <span data-i18n="footer.note">No cookies, no tracking.</span> <a href="contact.html#privacy" data-i18n="footer.privacy">Privacy</a></p>
+    </div>
+  </footer>
+</body>
+</html>

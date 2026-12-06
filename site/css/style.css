@@ -1,0 +1,293 @@
+/* ==========================================================
+   Personal site of Arsen Bekeshov — single shared stylesheet
+   Mobile-first; one breakpoint at 720px; light + dark themes.
+   ========================================================== */
+
+:root {
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --text: #1d1d1f;
+  --muted: #55565c;          /* 7.0:1 on --bg */
+  --accent: #0b6e4f;         /* 6.1:1 on --bg */
+  --accent-contrast: #ffffff;
+  --border: #e3e1da;
+  --focus: #c2410c;
+  --radius: 10px;
+  --space: 1rem;
+  --max: 64rem;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141517;
+    --surface: #1c1d20;
+    --text: #ececec;
+    --muted: #b2b3b8;
+    --accent: #5fd3a6;
+    --accent-contrast: #0b1a14;
+    --border: #2e3034;
+    --focus: #fb923c;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+/* Hide content until a non-English dictionary is applied (max 1s, see i18n.js). */
+html.i18n-pending body { visibility: hidden; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5em; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); letter-spacing: -0.01em; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.1rem; }
+p  { margin: 0 0 1em; }
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 calc(var(--space) * 1.25);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  left: 1rem; top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text);
+  text-decoration: none;
+  margin-right: auto;
+}
+
+.menu-toggle {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.4rem 0.8rem;
+  font: inherit; font-size: 0.95rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+/* Without JS the menu toggle is useless, so show the nav instead. */
+html:not(.js) .menu-toggle { display: none; }
+
+.site-nav { order: 3; width: 100%; display: none; }
+html:not(.js) .site-nav,
+.site-nav.is-open { display: block; }
+
+.site-nav ul {
+  list-style: none; margin: 0; padding: 0.25rem 0 0.5rem;
+  display: flex; flex-direction: column;
+}
+
+.site-nav a {
+  display: block;
+  padding: 0.6rem 0.25rem;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+}
+.site-nav a:hover { color: var(--accent); }
+.site-nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.lang-switch button {
+  min-width: 44px; min-height: 44px;
+  padding: 0 0.6rem;
+  font: inherit; font-size: 0.85rem; font-weight: 600;
+  color: var(--muted);
+  background: var(--surface);
+  border: 0;
+  cursor: pointer;
+}
+.lang-switch button + button { border-left: 1px solid var(--border); }
+.lang-switch button:hover { color: var(--text); }
+.lang-switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+@media (min-width: 720px) {
+  .menu-toggle { display: none; }
+  .site-nav { display: block; order: 0; width: auto; }
+  .site-nav ul { flex-direction: row; gap: 1.25rem; padding: 0; }
+  .site-nav a { border: 0; padding: 0.4rem 0; }
+  .site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent); }
+}
+
+/* ---------- Main ---------- */
+main.container { flex: 1; padding-top: 2.5rem; padding-bottom: 3rem; }
+main:focus { outline: none; }
+
+.lead { font-size: 1.15rem; color: var(--muted); }
+.meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.5em; }
+.block { margin-top: 2.75rem; }
+
+/* Hero */
+.hero { display: grid; gap: 1.75rem; align-items: center; }
+.hero-photo {
+  width: 180px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+@media (min-width: 720px) {
+  .hero { grid-template-columns: 240px 1fr; gap: 2.5rem; }
+  .hero-photo { width: 240px; }
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+.btn {
+  display: inline-flex; align-items: center;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--accent);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgb(0 0 0 / 0.12); }
+.btn-ghost { background: transparent; color: var(--accent); }
+
+/* Lists */
+.dash-list { list-style: none; margin: 0; padding: 0; }
+.dash-list li { position: relative; padding-left: 1.4rem; margin-bottom: 0.6rem; }
+.dash-list li::before {
+  content: ""; position: absolute; left: 0.2rem; top: 0.75em;
+  width: 0.6rem; height: 2px; background: var(--accent);
+}
+
+/* Cards */
+.cards { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+@media (min-width: 720px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.card p:last-child, .card ul:last-child { margin-bottom: 0; }
+.tech { font-size: 0.92rem; color: var(--muted); }
+.tech > span:first-child { font-weight: 600; }
+.more { margin-top: 1.5rem; }
+
+/* Timeline */
+.timeline { list-style: none; margin: 1.25rem 0 0; padding: 0 0 0 1.25rem; border-left: 2px solid var(--border); }
+.timeline li { position: relative; margin-bottom: 1.75rem; }
+.timeline li::before {
+  content: ""; position: absolute; left: calc(-1.25rem - 6px); top: 0.45em;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Contact */
+.contact-list { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 1rem; }
+.contact-list li { display: grid; gap: 0.15rem; }
+.contact-list .label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.contact-list a { font-size: 1.1rem; word-break: break-word; }
+
+/* 404 */
+.not-found { text-align: center; }
+.not-found .code { font-size: 5rem; font-weight: 800; color: var(--accent); margin: 0; line-height: 1; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.92rem;
+  padding: 1.25rem 0;
+}
+.site-footer p { margin: 0; }
+
+/* ---------- Animations ---------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+main > * { animation: rise 0.5s ease both; }
+main > *:nth-child(2) { animation-delay: 0.08s; }
+main > *:nth-child(3) { animation-delay: 0.16s; }
+main > *:nth-child(n+4) { animation-delay: 0.24s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

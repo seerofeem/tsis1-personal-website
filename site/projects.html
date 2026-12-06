@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Arsen Bekeshov</title>
+  <meta name="description" content="Projects and experience of Arsen Bekeshov: AI agents, Telegram bots, web apps, cloud deployment.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js"></script>
+</head>
+<body data-page="projects">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" data-i18n="brand">Arsen Bekeshov</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span data-i18n="nav.menu">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
+        <ul>
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="education.html" data-i18n="nav.education">Education</a></li>
+          <li><a href="projects.html" aria-current="page" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-lang-btn="kk" lang="kk" aria-pressed="false">ҚАЗ</button>
+        <button type="button" data-lang-btn="ru" lang="ru" aria-pressed="false">РУС</button>
+        <button type="button" data-lang-btn="en" lang="en" aria-pressed="true">ENG</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+    <h1 data-i18n="proj.title">Projects</h1>
+    <p data-i18n="proj.intro">Things I have built. Client names are not shown to protect their privacy.</p>
+
+    <div class="cards">
+      <article class="card">
+        <h2 data-i18n="proj.aid.name">AI lead-generation agent · AID</h2>
+        <p data-i18n="proj.aid.text">An agent that runs 24/7, searches 2GIS, the Goszakup procurement portal and the open web for companies in a client's sector, filters them and sends the leads straight into the client's Bitrix24 CRM. In the pilot it finds about 40 leads a week and has already led to a closed deal.</p>
+        <p class="tech"><span data-i18n="proj.tech">Tech:</span> <span data-i18n="proj.aid.tech">Python, Claude API (tool use), 2GIS, Bitrix24 REST API, scheduled jobs</span></p>
+      </article>
+      <article class="card">
+        <h2 data-i18n="proj.grades.name">Grades bots for KBTU students</h2>
+        <p data-i18n="proj.grades.text">Two Telegram bots and an AI agent that let students get their quiz, midterm and final results by student ID. Used by 200+ students, and teachers no longer receive floods of grade requests in Microsoft Teams.</p>
+        <p class="tech"><span data-i18n="proj.tech">Tech:</span> <span data-i18n="proj.grades.tech">Python, python-telegram-bot, SQLite, Claude API, pytest</span></p>
+      </article>
+      <article class="card">
+        <h2 data-i18n="proj.hack.name">More Than A Hack 2027 · hackathon</h2>
+        <p data-i18n="proj.hack.text">A system that labels every frame of a full LaLiga football match: which team has the ball, or whether the ball is out of play, using player and ball tracking data.</p>
+        <p class="tech"><span data-i18n="proj.tech">Tech:</span> <span data-i18n="proj.hack.tech">Python, tracking data, data analysis</span></p>
+      </article>
+      <article class="card">
+        <h2 data-i18n="proj.steam.name">SteamDB clone</h2>
+        <p data-i18n="proj.steam.text">A web app showing data from the Steam API: live player counts, top-rated games, current discounts and upcoming releases.</p>
+        <p class="tech"><span data-i18n="proj.tech">Tech:</span> <span data-i18n="proj.steam.tech">FastAPI, PostgreSQL, Steam API</span></p>
+      </article>
+      <article class="card">
+        <h2 data-i18n="proj.ums.name">University Management System</h2>
+        <p data-i18n="proj.ums.text">Team project of three. I built the Researchers and Graduated Students modules, designed the system in UML and applied the Singleton, Strategy and Template Method patterns.</p>
+        <p class="tech"><span data-i18n="proj.tech">Tech:</span> <span data-i18n="proj.ums.tech">Java, OOP, UML, database</span></p>
+      </article>
+      <article class="card">
+        <h2 data-i18n="proj.cloud.name">Cloud AI video surveillance</h2>
+        <p data-i18n="proj.cloud.text">Containerised the services of an AI-enabled camera system and deployed them on Kubernetes.</p>
+        <p class="tech"><span data-i18n="proj.tech">Tech:</span> <span data-i18n="proj.cloud.tech">Docker, Kubernetes</span></p>
+      </article>
+    </div>
+    <p class="more">
+      <a href="https://github.com/seerofeem" target="_blank" rel="noopener noreferrer">
+        <span data-i18n="proj.github">More code on my GitHub</span> <span class="visually-hidden" data-i18n="contact.newtab">(opens in a new tab)</span>
+      </a>
+    </p>
+
+    <section class="block" aria-labelledby="exp-title">
+      <h2 id="exp-title" data-i18n="exp.title">Experience</h2>
+      <ol class="timeline">
+        <li>
+          <h3 data-i18n="exp.free.name">Python Developer (freelance)</h3>
+          <p class="meta" data-i18n="exp.free.period">May 2025 – present · remote</p>
+          <p data-i18n="exp.free.text">Telegram bots and AI agents for 8 clients, from gathering requirements to Docker deployment. Includes an agent that evaluates the KPIs of 20–25 employees.</p>
+        </li>
+        <li>
+          <h3 data-i18n="exp.iron.name">Unreal Engine 5 Developer · IRONMACE</h3>
+          <p class="meta" data-i18n="exp.iron.period">June – August 2025 · remote summer contract</p>
+          <p data-i18n="exp.iron.text">Developed the play-zone algorithm for a multiplayer battle-royale game mode.</p>
+        </li>
+        <li>
+          <h3 data-i18n="exp.tutor.name">English Tutor</h3>
+          <p class="meta" data-i18n="exp.tutor.period">January – June 2024 · Almaty</p>
+          <p data-i18n="exp.tutor.text">Prepared students for IELTS and the UNT English exam, from pre-intermediate to advanced level.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><span data-i18n="footer.copy">© 2026 Arsen Bekeshov</span> · <span data-i18n="footer.note">No cookies, no tracking.</span> <a href="contact.html#privacy" data-i18n="footer.privacy">Privacy</a></p>
+    </div>
+  </footer>
+</body>
+</html>

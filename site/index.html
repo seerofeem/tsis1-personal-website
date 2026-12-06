@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arsen Bekeshov — AI &amp; Python developer, KBTU student</title>
+  <meta name="description" content="Personal website of Arsen Bekeshov: Computer Engineering student at KBTU, freelance Python developer and co-founder of the AID startup.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js"></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" data-i18n="brand">Arsen Bekeshov</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span data-i18n="nav.menu">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
+        <ul>
+          <li><a href="index.html" aria-current="page" data-i18n="nav.home">Home</a></li>
+          <li><a href="education.html" data-i18n="nav.education">Education</a></li>
+          <li><a href="projects.html" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-lang-btn="kk" lang="kk" aria-pressed="false">ҚАЗ</button>
+        <button type="button" data-lang-btn="ru" lang="ru" aria-pressed="false">РУС</button>
+        <button type="button" data-lang-btn="en" lang="en" aria-pressed="true">ENG</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-photo" src="img/arsen.jpg" width="480" height="640"
+           alt="Portrait of Arsen Bekeshov in a dark jacket and white shirt"
+           data-i18n-attr="alt:home.photo.alt">
+      <div class="hero-text">
+        <h1 id="hero-title" data-i18n="home.hello">Hi, I'm Arsen</h1>
+        <p class="lead" data-i18n="home.role">Computer Engineering student at KBTU · Python &amp; AI agent developer</p>
+        <p data-i18n="home.intro">I study Computer Engineering &amp; Software at Kazakh-British Technical University in Almaty. Since 2025 I have been building Telegram bots and AI agents for real clients, and I co-founded AID, a startup that helps small businesses in Kazakhstan find suppliers.</p>
+        <p class="actions">
+          <a class="btn" href="projects.html" data-i18n="home.cta.projects">See my projects</a>
+          <a class="btn btn-ghost" href="contact.html" data-i18n="home.cta.contact">Get in touch</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="now-title">
+      <h2 id="now-title" data-i18n="home.now.title">Now</h2>
+      <ul class="dash-list">
+        <li data-i18n="home.now.1">Co-founder &amp; CEO of AID, an early-stage AI startup (since November 2026)</li>
+        <li data-i18n="home.now.2">Freelance Python developer: 6 Telegram bots and 2 AI agents for 8 clients</li>
+        <li data-i18n="home.now.3">3rd-year student at KBTU, graduating in 2028</li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="langs-title">
+      <h2 id="langs-title" data-i18n="home.langs.title">Languages I speak</h2>
+      <p data-i18n="home.langs.text">Kazakh (native), Russian (proficient), English (advanced, IELTS 7.0)</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><span data-i18n="footer.copy">© 2026 Arsen Bekeshov</span> · <span data-i18n="footer.note">No cookies, no tracking.</span> <a href="contact.html#privacy" data-i18n="footer.privacy">Privacy</a></p>
+    </div>
+  </footer>
+</body>
+</html>
