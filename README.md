@@ -23,6 +23,7 @@ docs/                 Engineering evidence: requirements, privacy, design, UML, 
 tools/
   check_i18n.py       Static checks: keys, translations, a11y basics, links, private data
   viewport.html       Responsive test harness (fixed-width iframes)
+  perf.html           Performance harness: frame times + long tasks for the first seconds of a page
   build_pdf.py        Builds submission/01_Report.pdf and 03_AI_Evidence.pdf (needs: pip install markdown; Chrome)
 submission/           Files handed in: 01_Report.pdf, 03_AI_Evidence.pdf, 04_Demo.txt
 AGENTS.md             Instructions for AI coding agents working in this repository

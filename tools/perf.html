@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- Performance harness: loads a site page in an iframe and records frame times
+     and long tasks for the first N ms after navigation (= "going between pages").
+     Serve the repository root:  python -m http.server 8001
+     Open:  /tools/perf.html?src=/site/education.html&ms=3000
+     Results are written into <pre id="out"> (readable with chrome --dump-dom). -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Perf harness</title>
+<style>body{margin:0;font:13px monospace} iframe{border:0;width:1280px;height:800px;display:block}</style>
+</head>
+<body>
+<pre id="out">running…</pre>
+<script>
+  var q = new URLSearchParams(location.search);
+  var MS = +(q.get('ms') || 3000);
+  var frame = document.createElement('iframe');
+  var gaps = [], longs = [], last = 0, start = 0;
+  frame.src = (q.get('src') || '/site/index.html') + '?lang=' + (q.get('lang') || 'en');
+  frame.addEventListener('load', function () {
+    try {
+      new frame.contentWindow.PerformanceObserver(function (list) {
+        list.getEntries().forEach(function (e) { longs.push(Math.round(e.duration)); });
+      }).observe({ type: 'longtask', buffered: true });
+    } catch (e) {}
+  });
+  start = performance.now(); last = start;
+  (function tick(now) {
+    gaps.push(now - last); last = now;
+    if (now - start < MS) return requestAnimationFrame(tick);
+    gaps.shift();
+    var sorted = gaps.slice().sort(function (a, b) { return a - b; });
+    var avg = gaps.reduce(function (a, b) { return a + b; }, 0) / gaps.length;
+    document.getElementById('out').textContent = JSON.stringify({
+      frames: gaps.length,
+      avgFrameMs: +avg.toFixed(1),
+      p95FrameMs: +sorted[Math.floor(sorted.length * 0.95)].toFixed(1),
+      worstFrameMs: +sorted[sorted.length - 1].toFixed(1),
+      framesOver50ms: gaps.filter(function (g) { return g > 50; }).length,
+      longTasksMs: longs
+    });
+  })(start);
+  document.body.appendChild(frame);
+</script>
+</body>
+</html>

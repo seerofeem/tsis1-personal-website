@@ -24,6 +24,7 @@
 | E8 | Redesign (after launch) | Red/blue/purple style and more animations, "grill me" | Palette, animated background, scroll reveal, typing line, hover tilt | Reveal cancelled the hover tilt; typing restarted once; reveal looked broken in headless screenshots | Moved reveal to `translate`; skip duplicate typing; verified in real Chrome | TC-20 – TC-23 |
 | E9 | Interactive layer | Mouse-reactive background, text effects, beautiful font for the name | Unbounded font (self-hosted, OFL), spotlight, parallax, particle net, letter wave, scramble, magnetic buttons | Font coverage for Kazakh unknown; scramble on all card titles too noisy | Checked glyphs visually; limited scramble to section headings | TC-25 – TC-28 |
 | E10 | Bug fix + polish | Name/header shifts between pages; letter-appearing effect on all text | Diagnosis by measurement; character reveal | The cause was not the font but the scrollbar | `scrollbar-gutter: stable`; font preload; letter spans restored to plain text | TC-30, TC-31 |
+| E11 | Performance debugging | "lagging when I go between sections" | Measurement harness, 5 causes found and fixed | First attempt to measure in background tab gave 1 fps (throttling), headless gave no frames | Measured in a foreground tab; before/after numbers | TC-33 |
 
 ---
 
@@ -245,6 +246,23 @@ During the work it reported:
 > It works: 808 letters animate, then turn back into plain text, and the same happens in Kazakh after a switch. No console errors.
 
 **My evaluation:** The agent did not guess at the bug. It measured the header position on two pages (468 px vs 460.5 px) and found the real cause, the scrollbar, before changing anything. That gave a one-line fix. For the letter effect it chose a design that leaves the page as normal text after the animation. This matters for my three-language switcher and for screen readers. It also changed `i18n.js` so the animation is not interrupted on load.
+
+---
+
+## E11 — Performance debugging
+**Prompt (exact):**
+> lagging when i go between sections
+
+**Response (exact, excerpts):**
+> Measuring where the lag comes from before changing anything: network vs rendering.
+
+> The network is fine (TTFB 118 ms, everything cached), so the lag is rendering. There's also one 107 ms long task on load. The extension can't measure frame rate because Chrome throttles that tab, so I'm writing a measurement harness that runs in headless Chrome, and taking a baseline first.
+
+> The baseline confirms jank: in the first 3 s after opening a page, 16 frames take over 50 ms, the worst takes 167 ms, and there are 3 long JS tasks (88, 95 and 62 ms).
+
+> A large improvement: slow frames dropped from 16 to 2, the long JS tasks are gone entirely, and the 95th-percentile frame went from 78 ms to about 30 ms. The one remaining slow frame is the page's first paint.
+
+**My evaluation:** This was proper debugging: measure, find the causes, fix, measure again. The agent first ruled out the network with real timing data. When its first two measurement methods were unreliable (a throttled background tab, and headless Chrome not running frames), it said so instead of reporting fake numbers, and built a harness that works. The fixes kept the design I chose but changed how each effect is drawn. The before/after numbers are in TC-33. It also wrote performance rules into AGENTS.md so future changes don't bring the lag back.
 
 ---
 

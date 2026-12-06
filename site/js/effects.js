@@ -288,56 +288,85 @@
     var dotAlpha = darkTheme ? 0.75 : 0.5;
     var LINK = 120;
     var MOUSE_R = 150;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var ALPHA_STEPS = 4;
+    // Canvas at device-pixel ratio 1: thin lines and dots look the same, and on
+    // HiDPI screens it is 4x fewer pixels to clear and draw every frame (D-09).
     var W = 0, H = 0, points = [];
 
     function resize() {
       W = window.innerWidth; H = window.innerHeight;
-      canvas.width = W * dpr; canvas.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var target = Math.round(Math.min(finePointer ? 90 : 40, Math.max(24, (W * H) / 16000)));
+      canvas.width = W; canvas.height = H;
+      var target = Math.round(Math.min(finePointer ? 70 : 35, Math.max(20, (W * H) / 20000)));
       while (points.length < target) {
         points.push({
           x: Math.random() * W, y: Math.random() * H,
           vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5,
           r: 1 + Math.random() * 1.4,
-          c: colors[(Math.random() * colors.length) | 0]
+          c: (Math.random() * colors.length) | 0
         });
       }
       points.length = target;
     }
 
+    // Lines are collected into 3 colours x 4 alpha levels and stroked as 12
+    // paths per frame, instead of one stroke() call per line (D-09).
+    var buckets = colors.map(function () {
+      var row = [];
+      for (var k = 0; k < ALPHA_STEPS; k++) row.push([]);
+      return row;
+    });
+
+    function addLine(colorIdx, strength, x1, y1, x2, y2) {
+      var k = Math.min(ALPHA_STEPS - 1, Math.floor(strength * ALPHA_STEPS));
+      buckets[colorIdx][k].push(x1, y1, x2, y2);
+    }
+
     function tick() {
       ctx.clearRect(0, 0, W, H);
-      for (var i = 0; i < points.length; i++) {
-        var p = points[i];
+      var i, j, p, q;
+      for (i = 0; i < points.length; i++) {
+        p = points[i];
         p.x += p.vx; p.y += p.vy;
         if (p.x < 0 || p.x > W) p.vx *= -1;
         if (p.y < 0 || p.y > H) p.vy *= -1;
         if (pointer.active) {
           var dx = p.x - pointer.x, dy = p.y - pointer.y;
-          var d = Math.sqrt(dx * dx + dy * dy);
-          if (d < MOUSE_R && d > 0.1) {
+          var d2 = dx * dx + dy * dy;
+          if (d2 < MOUSE_R * MOUSE_R && d2 > 0.01) {
+            var d = Math.sqrt(d2);
             var push = (MOUSE_R - d) / MOUSE_R * 1.6;
             p.x += dx / d * push; p.y += dy / d * push;
-            ctx.strokeStyle = 'rgba(' + p.c + ',' + (lineAlpha * (1 - d / MOUSE_R) * 1.6).toFixed(3) + ')';
-            ctx.lineWidth = 1;
-            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(pointer.x, pointer.y); ctx.stroke();
+            addLine(p.c, 1 - d / MOUSE_R, p.x, p.y, pointer.x, pointer.y);
           }
         }
-        for (var j = i + 1; j < points.length; j++) {
-          var q = points[j];
+        for (j = i + 1; j < points.length; j++) {
+          q = points[j];
           var ex = p.x - q.x, ey = p.y - q.y;
           var dist2 = ex * ex + ey * ey;
-          if (dist2 < LINK * LINK) {
-            var a = lineAlpha * (1 - Math.sqrt(dist2) / LINK);
-            ctx.strokeStyle = 'rgba(' + p.c + ',' + a.toFixed(3) + ')';
-            ctx.lineWidth = 0.8;
-            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-          }
+          if (dist2 < LINK * LINK) addLine(p.c, 1 - Math.sqrt(dist2) / LINK, p.x, p.y, q.x, q.y);
         }
-        ctx.fillStyle = 'rgba(' + p.c + ',' + dotAlpha + ')';
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+
+      ctx.lineWidth = 0.8;
+      for (var c = 0; c < colors.length; c++) {
+        for (var k = 0; k < ALPHA_STEPS; k++) {
+          var segs = buckets[c][k];
+          if (!segs.length) continue;
+          ctx.strokeStyle = 'rgba(' + colors[c] + ',' + (lineAlpha * (k + 1) / ALPHA_STEPS).toFixed(3) + ')';
+          ctx.beginPath();
+          for (var s = 0; s < segs.length; s += 4) { ctx.moveTo(segs[s], segs[s + 1]); ctx.lineTo(segs[s + 2], segs[s + 3]); }
+          ctx.stroke();
+          segs.length = 0;
+        }
+        ctx.fillStyle = 'rgba(' + colors[c] + ',' + dotAlpha + ')';
+        ctx.beginPath();
+        for (i = 0; i < points.length; i++) {
+          p = points[i];
+          if (p.c !== c) continue;
+          ctx.moveTo(p.x + p.r, p.y);
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        }
+        ctx.fill();
       }
       requestAnimationFrame(tick); // paused automatically in hidden tabs
     }
@@ -423,9 +452,13 @@
     buildName();
     runTyping();
     startWave();
-    initCards();
-    initMagnets();
-    initParticles();
+    // Pointer effects and the particle net are not needed for the first paint;
+    // starting them a moment later keeps page opening smooth (D-09).
+    setTimeout(function () {
+      initCards();
+      initMagnets();
+      initParticles();
+    }, 350);
     updateScroll();
     window.addEventListener('scroll', updateScroll, { passive: true });
     window.addEventListener('resize', function () { layoutName(); updateScroll(); });

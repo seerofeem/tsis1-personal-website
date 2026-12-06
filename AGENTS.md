@@ -20,6 +20,9 @@ Static, trilingual (kk / ru / en) personal website of Arsen Bekeshov for the KBT
 - When `css/style.css` or any `js/*.js` changes, bump the `?v=N` query on their URLs in all 6 pages (cache busting).
 - Commit messages: Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`).
 
+## Performance
+- Animate only transform/translate/opacity (few big layers) or colour (small text). No animated `filter`/`backdrop-filter`, no per-frame full-screen repaints. Check `tools/perf.html` before and after changing effects.
+
 ## Commands
 - Run locally: `cd site && python -m http.server 8000`
 - Verify: `python tools/check_i18n.py` must pass before every commit.

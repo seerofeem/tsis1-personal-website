@@ -78,6 +78,10 @@
   unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
 
+/* Cross-fade between pages instead of a hard reload flash (Chromium 126+, ignored elsewhere). */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; }
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
@@ -91,17 +95,21 @@ html {
 }
 
 /* ---------- Mouse-following colour spotlight ---------- */
-/* --mx / --my are set by js/effects.js; the hue swings between blue and red. */
+/* A fixed 1120 px glow that is MOVED with `translate` (--mx / --my from
+   js/effects.js). Moving a composited layer costs almost nothing, unlike
+   repainting a full-screen gradient on every mouse move (defect D-09). */
 html::before {
   content: "";
   position: fixed;
-  inset: 0;
+  top: 0; left: 0;
+  width: 1120px; height: 1120px;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 18%), var(--spot), transparent 70%);
-  animation: spot-hue 12s ease-in-out infinite alternate;
+  background: radial-gradient(circle, var(--spot) 0%, color-mix(in srgb, var(--spot) 40%, transparent) 30%, transparent 65%);
+  translate: calc(var(--mx, 50vw) - 560px) calc(var(--my, 18vh) - 560px);
+  transition: translate 0.25s ease-out;
+  will-change: translate;
 }
-@keyframes spot-hue { from { filter: hue-rotate(-50deg); } to { filter: hue-rotate(90deg); } }
 
 /* Particle net canvas (created by js/effects.js) */
 .bg-particles {
@@ -129,25 +137,26 @@ body {
 }
 
 /* ---------- Animated gradient background (CSS only) ---------- */
-/* Three blurred colour blobs drift slowly behind everything. They are
-   decoration only and sit under the content (z-index -1). */
+/* Three soft colour blobs drift slowly behind everything. They are
+   decoration only and sit under the content (z-index -1). The softness comes
+   from a radial gradient, not from filter: blur(), which was very expensive
+   to re-rasterise while the blobs moved (defect D-09). */
 body::before,
 body::after,
 html::after {
   content: "";
   position: fixed;
   z-index: -1;
-  width: 42vmax;
-  height: 42vmax;
+  width: 60vmax;
+  height: 60vmax;
   border-radius: 50%;
-  filter: blur(80px);
   opacity: var(--blob-opacity);
   pointer-events: none;
   will-change: transform;
 }
-body::before { background: var(--blue);   top: -14vmax; left: -10vmax; animation: drift-a 26s ease-in-out infinite alternate; }
-body::after  { background: var(--red);    bottom: -16vmax; right: -12vmax; animation: drift-b 30s ease-in-out infinite alternate; }
-html::after  { background: var(--purple); top: 35%; left: 45%; width: 30vmax; height: 30vmax; animation: drift-c 34s ease-in-out infinite alternate; }
+body::before { background: radial-gradient(circle, var(--blue) 0%, transparent 65%);   top: -22vmax; left: -18vmax; animation: drift-a 26s ease-in-out infinite alternate; }
+body::after  { background: radial-gradient(circle, var(--red) 0%, transparent 65%);    bottom: -24vmax; right: -20vmax; animation: drift-b 30s ease-in-out infinite alternate; }
+html::after  { background: radial-gradient(circle, var(--purple) 0%, transparent 65%); top: 35%; left: 45%; width: 44vmax; height: 44vmax; animation: drift-c 34s ease-in-out infinite alternate; }
 
 /* Parallax: each blob leans toward the cursor at its own strength
    (--px / --py go from -0.5 to 0.5; `translate` stacks with the drift animation). */
@@ -221,9 +230,9 @@ main h1,
 /* ---------- Header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  /* Nearly opaque instead of backdrop-filter: blurring the constantly moving
+     background under a sticky header cost a full re-blur every frame (D-09). */
+  background: color-mix(in srgb, var(--bg) 93%, transparent);
   border-bottom: 1px solid var(--border);
 }
 /* Gradient line under the header doubles as a scroll progress bar
@@ -615,16 +624,16 @@ main h1.hero-name {
 }
 
 /* ---------- Character reveal (spans built and removed by js/effects.js) ---------- */
-.chars .w { display: inline-block; white-space: nowrap; }
+/* Colour-only animation on plain inline spans: it only repaints small text
+   areas. The first version animated opacity + blur + transform on hundreds of
+   inline-blocks, which made the browser create one GPU layer per letter and
+   caused the lag when opening a page (defect D-09). */
+.chars .w { white-space: nowrap; }
 .chars .c {
-  display: inline-block;
-  opacity: 0;
-  filter: blur(5px);
-  transform: translateY(0.35em);
-  animation: char-in 0.52s var(--ease) forwards;
+  animation: char-in 0.45s ease-out backwards;
   animation-delay: var(--d, 0ms);
 }
-@keyframes char-in { to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes char-in { from { color: transparent; text-shadow: 0 0 10px var(--glow); } }
 
 /* ---------- Magnetic buttons and links (--mgx / --mgy from js/effects.js) ---------- */
 .more a { display: inline-block; }
@@ -647,4 +656,6 @@ main h1.hero-name {
   .reveal { opacity: 1; translate: none; }
   .card, .card:hover { transform: none; }
   .magnetic, body::before, body::after, html::after { translate: none; }
+  html::before { translate: calc(50vw - 560px) calc(18vh - 560px); }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

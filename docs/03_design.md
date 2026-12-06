@@ -109,3 +109,5 @@ Render them on https://mermaid.live or directly in GitHub, which renders Mermaid
 - *Cons:* about 6 KB more JS and continuous canvas work on desktop. The scramble briefly shows random glyphs to sighted users (by design). Headless screenshot tools can freeze mid-animation.
 
 **Character reveal (iteration 4, B-13).** When a block scrolls into view, or after a language switch, its text nodes are temporarily split into word and letter spans that fade, un-blur and rise one after another (≤ 22 ms apart, ≤ 0.8 s per block). When the animation ends, the spans are replaced by the original plain text node, so translations, text selection and screen readers work on normal text. `i18n.js` now leaves unchanged text untouched, so the first English apply does not restart the effect.
+
+**Performance rules (after D-09).** Animate only `transform`/`translate`/`opacity` on a few large layers, or `color` on small text. Never animate `filter`/`backdrop-filter` or repaint full-screen gradients per frame. Start non-essential effects after the first paint. Measure with `tools/perf.html` before and after any change to effects.
