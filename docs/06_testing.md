@@ -39,6 +39,7 @@
 | TC-26 Iteration 4: scramble + language race | Language / accessibility | Switch ҚАЗ, then РУС→ENG within 60 ms | Heading decodes to the new language; `aria-label` holds the real text during the effect and is removed afterwards; final text = last chosen language | **Pass** | DOM test: mid `ҚА<<Y` with aria-label `Қазір`; final `Now`, name `Arsen Bekeshov` |
 | TC-27 Iteration 4: background interactivity | Visual / performance | Move the mouse over the page | Spotlight follows the cursor, blobs shift, particles avoid the cursor and link to it; no console errors | **Pass** | `v4_education_kk_dark.jpg`; console: 0 errors |
 | TC-28 Iteration 4: reduced motion + no overflow | Accessibility / responsive | `--force-prefers-reduced-motion`; harness 375/768 | No canvas, no reveal classes; no horizontal overflow | **Pass** | DOM dump without `<canvas>`/`reveal`; `v4_responsive_home_kk.png` (scrollWidth 375 / 768; headings captured mid-decode because headless Chrome freezes animation frames) |
+| TC-29 Iteration 4 on live site | Deployed | Open https://arsenbekeshov.freedev.app?lang=ru after upload | `style.css?v=4`; font file 200 and loaded under CSP; name letters, particles and effects active; no console errors | **Pass** | `docs/evidence/v4_deployed_home_ru.jpg` |
 | TC-19 Manual user test | Usability | Another person uses the site on their phone (task: "find Arsen's university and switch to Kazakh") | Task completed without help | _pending (author + one other person)_ | |
 
 ## 6.3 Requirements traceability
