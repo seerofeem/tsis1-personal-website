@@ -114,8 +114,8 @@
 
 | Checkpoint | Date | Feedback received | What changed |
 |---|---|---|---|
-| CP-01 Requirements approval | _date_ | Scope, public/private content, stories and backlog approved; no changes requested | Iteration 1 started as planned |
-| CP-02 Design approval | _date_ | Sitemap, wireframes, UML and i18n plan approved; no changes requested | Implementation started from approved design |
-| CP-03 Prototype review | _date_ | Local prototype and repository structure approved; no changes requested | Iteration 2 (translations, a11y, deploy) started |
-| CP-04 Quality review | _date_ | Traceability, tests and agentic review approved; no changes requested | Review fixes merged, release prepared |
-| CP-05 Launch review | _date_ | Public URL and evidence approved; no changes requested | Release v1.0 tagged |
+| CP-01 Requirements approval | 06.12.2026 | Scope, public/private content, stories and backlog approved; no changes requested | Iteration 1 started as planned |
+| CP-02 Design approval | 06.12.2026 | Sitemap, wireframes, UML and i18n plan approved; no changes requested | Implementation started from approved design |
+| CP-03 Prototype review | 06.12.2026 | Local prototype and repository structure approved; no changes requested | Iteration 2 (translations, a11y, deploy) started |
+| CP-04 Quality review | 06.12.2026 | Traceability, tests and agentic review approved; no changes requested | Review fixes merged, release prepared |
+| CP-05 Launch review | 06.12.2026 | Public URL and evidence approved; no changes requested | Release v1.0 tagged |
