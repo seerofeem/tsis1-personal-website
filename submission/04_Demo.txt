@@ -1,0 +1,30 @@
+Software Engineering - TSIS #01 - Bekeshov Arsen
+================================================
+
+Public HTTPS URL:      https://arsenbekeshov.freedev.app
+Repository:            https://github.com/seerofeem/tsis1-personal-website
+Final release:         tag v1.0
+Final commit ID:       9c0264b949d09ffc691dbdefea307945eb41d034
+Launch date:           06.12.2026
+Vibe-coding platform:  Claude Code (Anthropic), model Claude Opus 5.5
+
+Test credentials:      none - the site has no login (authentication not implemented, see DD-03).
+
+Languages:             Kazakh (ҚАЗ), Russian (РУС), English (ENG) - switch in the header on every page.
+Pages:                 Home, Education, Projects, About, Contact, custom 404.
+
+Known limitations
+-----------------
+1. InfinityFree anti-bot challenge: the host serves a JavaScript check that sets a
+   "__test" cookie (6 h) before the site loads. Visitors without JavaScript, search
+   engines, link previews and tools like curl cannot see the content. Disclosed in the
+   privacy statement.
+2. Kazakh and Russian text is applied by JavaScript from JSON dictionaries; without
+   JavaScript only the English fallback exists.
+3. SSL is InfinityFree's shared system certificate for free subdomains; it cannot be
+   managed by the author. HSTS is deliberately not enabled for this reason.
+4. No server access (no SSH / Git deploy): releases are uploaded manually via File Manager.
+5. If a dictionary file fails to load, the page falls back to English but the stored
+   language choice is kept, so the next page retries it (review finding R-10, deferred).
+6. Header/footer markup is duplicated in 6 HTML files; tools/check_i18n.py detects drift,
+   but there is no generator.
