@@ -6,7 +6,7 @@
 | Public URL | **https://arsenbekeshov.freedev.app** |
 | Hosting | InfinityFree free plan, account `if0_43628615`, free subdomain `freedev.app` |
 | Repository | https://github.com/seerofeem/tsis1-personal-website |
-| Release | Git tag `v1.0` (commit ID in `04_Demo.txt`) |
+| Release | Git tag `v1.0` (first launch), `v1.1` (iteration 3 redesign, final; commit ID in `04_Demo.txt`) |
 | Launch date | 06.12.2026 |
 | Upload method | InfinityFree online File Manager → *Upload & Unzip* of a zip of `site/` into `htdocs/` |
 | SSL | InfinityFree system-wide certificate for free subdomains (custom certificates are no longer offered for free subdomains). HTTP → HTTPS redirect by `.htaccess` |
