@@ -23,6 +23,7 @@
 | E7 | Refactoring | Apply accepted review findings | Fixes in JS, CSS, .htaccess, check script | Fix for R-1 had to keep shared links working | Stored + stripped `?lang=` | DOM tests `afterSharedLink`, `afterRace` |
 | E8 | Redesign (after launch) | Red/blue/purple style and more animations, "grill me" | Palette, animated background, scroll reveal, typing line, hover tilt | Reveal cancelled the hover tilt; typing restarted once; reveal looked broken in headless screenshots | Moved reveal to `translate`; skip duplicate typing; verified in real Chrome | TC-20 – TC-23 |
 | E9 | Interactive layer | Mouse-reactive background, text effects, beautiful font for the name | Unbounded font (self-hosted, OFL), spotlight, parallax, particle net, letter wave, scramble, magnetic buttons | Font coverage for Kazakh unknown; scramble on all card titles too noisy | Checked glyphs visually; limited scramble to section headings | TC-25 – TC-28 |
+| E10 | Bug fix + polish | Name/header shifts between pages; letter-appearing effect on all text | Diagnosis by measurement; character reveal | The cause was not the font but the scrollbar | `scrollbar-gutter: stable`; font preload; letter spans restored to plain text | TC-30, TC-31 |
 
 ---
 
@@ -229,6 +230,21 @@ During the work it reported:
 > The scramble also runs on every card title (Education, Projects), so 6 to 8 headings decode at once, which is too noisy. I'm limiting it to page and section headings.
 
 **My evaluation:** The agent asked before downloading third-party files and kept the licence with the font. It did not trust the font file blindly: when a subset looked too small, it rendered the Kazakh letters to prove coverage before using the font on headings. Accessibility was kept: the animated name and decoding headings expose the real text to screen readers, and all effects stop under *reduce motion*. It also judged the visual result itself and toned down an effect I had asked for (scrambling every card title) because it was too noisy. I agree with that.
+
+---
+
+## E10 — Layout shift fix and character reveal
+**Prompt (exact):**
+> slight displacement of homepage with my name at top right when i go between sections other look fine and can you do an appearing char effect on all of the text inside site so it would be perfect
+
+**Response (exact, excerpts):**
+> Cause confirmed. Home is the only page short enough to have no scrollbar, so on Windows the 15 px scrollbar appears and disappears between pages, and the whole layout, header and name included, jumps 7.5 px sideways. Fix: `scrollbar-gutter: stable`, plus font preloading so the name doesn't swap fonts. Then the character effect.
+
+> Next, the character effect. Every text block appears letter by letter (fade + blur + rise) as it scrolls into view and after a language switch. Afterwards the original text is restored, so translations and screen readers are unaffected.
+
+> It works: 808 letters animate, then turn back into plain text, and the same happens in Kazakh after a switch. No console errors.
+
+**My evaluation:** The agent did not guess at the bug. It measured the header position on two pages (468 px vs 460.5 px) and found the real cause, the scrollbar, before changing anything. That gave a one-line fix. For the letter effect it chose a design that leaves the page as normal text after the animation. This matters for my three-language switcher and for screen readers. It also changed `i18n.js` so the animation is not interrupted on load.
 
 ---
 

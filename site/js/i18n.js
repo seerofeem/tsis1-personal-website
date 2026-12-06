@@ -70,7 +70,9 @@
   function applyTranslations(dict, lang) {
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var value = dict[el.getAttribute('data-i18n')];
-      if (typeof value === 'string') el.textContent = value;
+      // Unchanged text is left alone, so effects running on it (e.g. the
+      // character reveal in effects.js) are not interrupted.
+      if (typeof value === 'string' && el.textContent !== value) el.textContent = value;
     });
 
     // data-i18n-attr="aria-label:nav.label;title:other.key"

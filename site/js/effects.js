@@ -44,6 +44,7 @@
         if (!entry.isIntersecting) return;
         entry.target.classList.add('is-visible');
         observer.unobserve(entry.target);
+        charReveal(entry.target);
         entry.target.querySelectorAll(SCRAMBLE_SELECTOR).forEach(scramble);
         if (entry.target.matches(SCRAMBLE_SELECTOR)) scramble(entry.target);
       });
@@ -106,6 +107,70 @@
       var host = el.closest('.reveal');
       if (!host || host.classList.contains('is-visible')) scramble(el);
     });
+  }
+
+  /* ================= Character reveal on all text ================= */
+  // Every text node inside a revealed block is split into letter spans that
+  // fade in one after another. When the animation ends the spans are replaced
+  // by the original plain text again, so translations, copy-paste and screen
+  // readers work on normal text. Words are kept together so lines wrap as usual.
+  var CHAR_SKIP = '.hero-name, .typing, [aria-hidden="true"], svg, .visually-hidden, .chars';
+  var CHAR_TOTAL_MS = 800;   // a whole block finishes appearing within ~0.8 s
+  var CHAR_STEP_MAX = 22;    // at most 22 ms between two letters
+  var CHAR_ANIM_MS = 520;    // duration of one letter's animation (see CSS)
+
+  function charReveal(container) {
+    if (reduceMotion) return;
+    var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var parent = node.parentElement;
+        if (!parent || parent.closest(CHAR_SKIP)) return NodeFilter.FILTER_REJECT;
+        if (parent.closest(SCRAMBLE_SELECTOR)) return NodeFilter.FILTER_REJECT; // headings decode instead
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    if (!nodes.length) return;
+
+    var total = nodes.reduce(function (sum, n) { return sum + n.nodeValue.length; }, 0);
+    var step = Math.min(CHAR_STEP_MAX, CHAR_TOTAL_MS / total);
+    var index = 0;
+
+    nodes.forEach(function (node) {
+      var wrap = document.createElement('span');
+      wrap.className = 'chars';
+      node.nodeValue.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          wrap.appendChild(document.createTextNode(part));
+          index += part.length;
+          return;
+        }
+        var word = document.createElement('span');
+        word.className = 'w';
+        Array.from(part).forEach(function (ch) {
+          var c = document.createElement('span');
+          c.className = 'c';
+          c.textContent = ch;
+          c.style.setProperty('--d', (index * step).toFixed(0) + 'ms');
+          word.appendChild(c);
+          index += 1;
+        });
+        wrap.appendChild(word);
+      });
+      node.parentNode.replaceChild(wrap, node);
+    });
+
+    // Restore plain text once every letter has finished.
+    var wraps = container.querySelectorAll('.chars');
+    setTimeout(function () {
+      wraps.forEach(function (wrap) {
+        // A language switch may already have replaced the text: skip those.
+        if (wrap.isConnected) wrap.replaceWith(document.createTextNode(wrap.textContent));
+      });
+    }, index * step + CHAR_ANIM_MS + 60);
   }
 
   /* ================= Typing hero line ================= */
@@ -335,7 +400,16 @@
   }
 
   /* ================= Wiring ================= */
-  document.addEventListener('i18n:applied', function () {
+  // The inline fallback text is English, so the first "en" apply changes
+  // nothing and must not restart the letter animation.
+  var shownLang = 'en';
+
+  document.addEventListener('i18n:applied', function (e) {
+    var lang = e.detail && e.detail.lang;
+    if (lang && lang !== shownLang) {
+      shownLang = lang;
+      document.querySelectorAll('.reveal.is-visible').forEach(charReveal);
+    }
     runTyping();
     if (nameEl) {
       buildName();

@@ -83,6 +83,10 @@
 html {
   -webkit-text-size-adjust: 100%;
   background: var(--bg);
+  /* Always reserve the scrollbar's space: the short home page has no scrollbar,
+     the others do, and without this the whole layout jumped ~8 px sideways
+     when moving between pages (defect D-08). */
+  scrollbar-gutter: stable;
   --display: "Unbounded", var(--font);
 }
 
@@ -609,6 +613,18 @@ main h1.hero-name {
               transform 0.35s var(--ease), box-shadow 0.35s ease, border-color 0.35s ease;
   transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s, 0s, 0s;
 }
+
+/* ---------- Character reveal (spans built and removed by js/effects.js) ---------- */
+.chars .w { display: inline-block; white-space: nowrap; }
+.chars .c {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(5px);
+  transform: translateY(0.35em);
+  animation: char-in 0.52s var(--ease) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes char-in { to { opacity: 1; filter: blur(0); transform: none; } }
 
 /* ---------- Magnetic buttons and links (--mgx / --mgy from js/effects.js) ---------- */
 .more a { display: inline-block; }

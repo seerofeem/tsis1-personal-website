@@ -95,6 +95,7 @@
 | B-07 | Agentic code review and fixes | NFR-03, NFR-05, NFR-07 | Must | 2 |
 | B-08 | Deployment to InfinityFree + deployed tests | All | Must | 2 |
 | B-09 | Subtle animations (respecting reduced motion) | UX | Could | 2 |
+| B-13 | Character-by-character appearing effect on all text; fix layout shift between pages | UX, NFR-01 | Should (requested by author) | 4 |
 | B-12 | Interactive layer: display font Unbounded for the name and headings, mouse-following colour spotlight, blob parallax, particle net, card spotlight, letter wave, scramble headings, magnetic buttons, scroll progress | UX, NFR-03, NFR-06 | Should (requested by author) | 4 |
 | B-11 | Visual redesign: blue → purple → red gradient palette, animated background, scroll reveal, typing hero line, card tilt and gradient hover | UX, NFR-03, NFR-06 | Should (requested by author after launch) | 3 |
 | B-10 | Additional language (e.g. Turkish) | — | Won't (this release) | — |
