@@ -27,6 +27,7 @@
 | E11 | Performance debugging | "lagging when I go between sections" | Measurement harness, 5 causes found and fixed | First attempt to measure in background tab gave 1 fps (throttling), headless gave no frames | Measured in a foreground tab; before/after numbers | TC-33 |
 | E12 | User feedback + feature | Friend sees no animations; contact logos in the top bar | Diagnosis (reduce-motion setting), new motion policy, logo links | Placement and Telegram username were unclear | Asked; placed at the top right after the languages | TC-35, TC-36 |
 | E13 | Bug report + revert | mailto not working; then remove the added buttons | Root cause on the PC (Outlook not set up); fallback added, then reverted | Fallback buttons looked bad to me | Restored previous files from git; limitation documented | TC-39 |
+| E14 | External review triage | Summarise a peer review; check it against the brief; apply only compatible suggestions | 3 rejected (conflict with brief), 5 accepted, 1 kept by author, 2 deferred | Reviewer did not know the brief | Brief given priority; decisions documented in §7.4 | TC-19 |
 
 ---
 
@@ -301,6 +302,23 @@ Follow-up prompt (exact):
 The agent changed only the top-right email icon (all 6 pages) to open Gmail's compose window in a new tab and kept `mailto:` in the Contact section (v1.9). After my next prompt (exact: "same with email link on contacts section") the Contact address got the same Gmail link (v1.10).
 
 **My evaluation:** Finding the real cause (my mail app, not the site) was useful. The added buttons solved the problem but did not fit my design, and the decision was mine. The agent reverted cleanly by restoring the earlier version from git, not by hand-editing, and kept the history in the defect log.
+
+---
+
+## E14 — Peer review triaged against the brief
+**Prompts (exact):**
+> check review inside folder this review was made without knowing of tech task make a quick summary and what would you recommend me to do next
+
+> does this review conflict with task requirements? remember task req is more important
+
+> hackathon ended/finished then go with suggestions that are not conflict with task req and do them, those that conflict - dont do
+
+**Response (excerpt, exact):**
+> Yes, two of his suggestions conflict with the brief and one partly does. The rest are compatible, and the most useful ones are actually backed by the brief.
+
+The agent rejected moving off InfinityFree, a downloadable CV and hiding the language switch, each with the brief's wording as the reason. It applied the compatible fixes: accurate numbers, the hackathon organiser, links only to repositories it had checked were public and free of gated data, IRONMACE details from my CV, Open Graph, robots.txt and a sitemap. It used the review as the required manual test with another person (TC-19) and kept the reviewer anonymous.
+
+**My evaluation:** A good example of putting requirements first. The agent did not apply everything a reviewer suggested. It checked each point against the assignment and explained the conflicts. Before linking repositories, it verified that they were public and that the hackathon repo did not contain the gated match data.
 
 ---
 

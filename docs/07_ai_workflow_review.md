@@ -41,3 +41,20 @@ The agent was never given a vague "make me a website" prompt. Each step got:
 | R-10 | On fetch failure the stored language stays `kk` while English is shown | Low | **Deferred** | Only happens if the host fails to serve a JSON file. The page stays usable (TC-12). Logged as a known limitation | 04_Demo.txt |
 
 **Summary:** 9 accepted, 1 corrected, 3 rejected with reasons, 1 deferred.
+
+## 7.4 Manual peer review (another person, TC-19)
+A fellow student reviewed the live site without knowing the assignment brief, at 1024 px and 375 px in all three languages. Overall: **7/10**. Everything worked: pages, 404, complete translations (123 keys), remembered language, menu with Esc, no horizontal scroll, skip link, alt text, safe external links, light page. Each suggestion was checked against the assignment brief, **which takes priority**:
+
+| # | Suggestion | Decision | Reason / evidence |
+|---|---|---|---|
+| P-1 | Move from InfinityFree to GitHub Pages / Netlify / Cloudflare, because the host's anti-bot check hides the site from link previews and search engines | **Rejected (conflicts with brief)** | The brief requires "InfinityFree hosting and a free InfinityFree subdomain" and upload via File Manager or FTP. Kept as a documented hosting limitation (`04_Demo.txt`, §8.4) |
+| P-2 | Offer a downloadable CV PDF | **Rejected (conflicts with brief)** | The brief forbids publishing "private identifiers, … phone number, grades or documents"; the CV is a document and contains the phone number |
+| P-3 | On phones, move the language switch and logos into the menu (header takes two rows) | **Rejected (conflicts with brief)** | The brief requires a "clear language selector" on the home page and switching "from every main page without becoming lost"; hiding it in the menu weakens that |
+| P-4 | Numbers do not add up ("6 bots and 2 agents for 8 clients" vs. three agents shown; grades bots were for students) | **Accepted** | Brief: no fabricated or misleading claims. Texts now say the 8 clients include KBTU (the grades bots + agent were a freelance order for KBTU), and that the AID lead-generation agent is a separate startup project |
+| P-5 | Hackathon: name the organiser, role and result | **Accepted (partly)** | Organiser added (Mobile World Capital Barcelona) and described as a team solution; the hackathon has ended. No result is claimed because none was recorded |
+| P-6 | Projects have no links to code | **Accepted** | Brief allows links "only when safe to publish". Linked the two public repositories: SteamDB clone (`seerofeem/web-dev-project`, now labelled a team of three) and the hackathon solution (`seerofeem/more-than-a-hack-2027`, gated match data is not in the repo). Client and university projects stay without code links |
+| P-7 | IRONMACE is described in one line | **Accepted** | Added facts from the author's CV: server-side play-zone algorithm, C++ and Blueprints, playtested and shipped |
+| P-8 | No Open Graph tags; no robots.txt / sitemap.xml | **Accepted** | Added og:title/description/image/url/locale and Twitter card meta to every page, `robots.txt` and `sitemap.xml`. Note: previews still depend on the host's bot check (P-1) |
+| P-9 | Use `mailto:` instead of the Gmail compose link | **Not changed (author's decision)** | No conflict with the brief either way ("a clear contact method"). The author explicitly chose Gmail compose because `mailto:` did nothing on their computer (D-12) |
+| P-10 | Only English is in the HTML; search engines see English, Russian briefly flashes English | **Deferred** | Documented trade-off DD-01; the reviewer agreed it matters little while P-1 applies. Next improvement: pre-generated static pages per language |
+| P-11 | Screenshots or GIFs of projects | **Deferred** | Needs real screenshots from the author; client projects only without names |

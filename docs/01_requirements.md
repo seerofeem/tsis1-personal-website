@@ -95,6 +95,9 @@
 | B-07 | Agentic code review and fixes | NFR-03, NFR-05, NFR-07 | Must | 2 |
 | B-08 | Deployment to InfinityFree + deployed tests | All | Must | 2 |
 | B-09 | Subtle animations (respecting reduced motion) | UX | Could | 2 |
+| B-15 | Peer-review fixes: accurate client/agent numbers, hackathon organiser, code links for public repos, IRONMACE detail, Open Graph, robots.txt, sitemap.xml | FR-06, NFR-04 | Should | 4 |
+| B-16 | Pre-generated static pages per language (SEO, no English flash) | NFR-08 | Could (next release) | — |
+| B-17 | Project screenshots / GIFs | FR-06 | Could (next release) | — |
 | B-14 | Contact logos (GitHub, LinkedIn, Telegram, Email) at the top right of every page and on the Contact page; gentle fades also under reduced motion | FR-08, NFR-03 | Should (requested by author) | 4 |
 | B-13 | Character-by-character appearing effect on all text; fix layout shift between pages | UX, NFR-01 | Should (requested by author) | 4 |
 | B-12 | Interactive layer: display font Unbounded for the name and headings, mouse-following colour spotlight, blob parallax, particle net, card spotlight, letter wave, scramble headings, magnetic buttons, scroll progress | UX, NFR-03, NFR-06 | Should (requested by author) | 4 |

@@ -11,3 +11,6 @@ Thumbs.db
 .env
 *.ftp
 ftp-credentials*
+
+# Peer review notes (personal data of another person, kept local)
+reviewdima.txt
