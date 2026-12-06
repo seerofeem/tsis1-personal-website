@@ -249,6 +249,10 @@ main h1,
   transition: transform 0.15s linear;
 }
 
+/* The top bar may be wider than the text column, so the longest (Russian)
+   menu, languages and logos always fit in one row on desktop (D-11). */
+.header-inner.container { max-width: 76rem; }
+
 .header-inner {
   display: flex;
   flex-wrap: wrap;
@@ -332,7 +336,9 @@ html:not(.js) .site-nav,
   color: #fff;
 }
 
-@media (min-width: 720px) {
+/* Full desktop header only from 1080 px: below that the Russian/Kazakh menu
+   plus languages and logos no longer fit in one row (D-11). */
+@media (min-width: 1080px) {
   .menu-toggle { display: none; }
   .site-nav { display: block; order: 0; width: auto; animation: none; }
   .site-nav ul { flex-direction: row; gap: 1.25rem; padding: 0; }
@@ -381,7 +387,11 @@ html:not(.js) .site-nav,
   .social-email:hover    { color: #f87171; }
 }
 /* Phones: languages and logos share the second header row. */
-@media (max-width: 719px) {
+/* Tablets / small laptops: menu button, languages and logos sit together on the right. */
+@media (min-width: 720px) and (max-width: 1079px) {
+  .social { margin-left: 0 !important; }
+}
+@media (max-width: 1079px) {
   .social { margin-left: auto; gap: 0; }
   .social a { width: 36px; height: 36px; } /* fits next to the languages at 320–375 px */
 }
