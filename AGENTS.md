@@ -14,7 +14,8 @@ Static, trilingual (kk / ru / en) personal website of Arsen Bekeshov for the KBT
 - All visible text lives in `site/i18n/{en,ru,kk}.json` with the same keys in every file. Elements use `data-i18n="key"`; attributes use `data-i18n-attr="attr:key;attr2:key2"`. Keep the English text inline as a fallback.
 - Page titles and descriptions use the keys `title.<page>` and `desc.<page>`, where `<page>` is `<body data-page>`.
 - Every page has the same header (skip link, brand, menu button, nav with `aria-current="page"`, language buttons with `aria-pressed`) and footer.
-- CSS: custom properties in `:root`, mobile-first, one breakpoint at 720px, respect `prefers-reduced-motion`.
+- CSS: custom properties in `:root`, mobile-first, one breakpoint at 720px, respect `prefers-reduced-motion`. Palette: `--blue #1d4ed8`, `--purple #7c3aed`, `--red #dc2626` (`--grad`). Never put body text on the gradient.
+- Animations are progressive enhancement: CSS first. `js/effects.js` may only add classes or CSS variables (`style.setProperty`), never inline `style=""` markup. Everything must look complete without JS and with reduced motion.
 - External links: `target="_blank" rel="noopener noreferrer"` plus a visually hidden "(opens in a new tab)" text.
 - Commit messages: Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`).
 

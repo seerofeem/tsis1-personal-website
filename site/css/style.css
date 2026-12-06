@@ -1,46 +1,68 @@
 /* ==========================================================
    Personal site of Arsen Bekeshov — single shared stylesheet
    Mobile-first; one breakpoint at 720px; light + dark themes.
+   Palette: blue → purple → red gradient accents (iteration 3).
+   Text never sits on the gradient except bold button labels,
+   which use the dark stops (white text ≥ 4.8:1).
    ========================================================== */
 
 :root {
-  --bg: #fbfaf7;
+  /* Brand stops used for fills (white text on top passes AA) */
+  --blue: #1d4ed8;           /* white on it 6.7:1 */
+  --purple: #7c3aed;         /* white on it 5.7:1 */
+  --red: #dc2626;            /* white on it 4.8:1 */
+  --grad: linear-gradient(120deg, var(--blue), var(--purple) 55%, var(--red));
+
+  /* Light theme */
+  --bg: #f7f7fb;
   --surface: #ffffff;
-  --text: #1d1d1f;
-  --muted: #55565c;          /* 7.0:1 on --bg */
-  --accent: #0b6e4f;         /* 6.1:1 on --bg */
-  --accent-contrast: #ffffff;
-  --border: #e3e1da;
+  --text: #16161d;
+  --muted: #4b4b5a;          /* 8.2:1 on --bg */
+  --link: #6d28d9;           /* 6.8:1 on --bg */
+  --tag: #1d4ed8;            /* 6.3:1 on --bg */
+  --border: #dedcea;
   --focus: #c2410c;
-  --radius: 10px;
+  /* Gradient text stops for light backgrounds (each ≥ 4.5:1 on --bg) */
+  --text-grad: linear-gradient(120deg, #1d4ed8, #7c3aed 50%, #dc2626);
+  --blob-opacity: 0.16;
+  --glow: rgb(124 58 237 / 0.25);
+
+  --radius: 12px;
   --space: 1rem;
   --max: 64rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #141517;
-    --surface: #1c1d20;
-    --text: #ececec;
-    --muted: #b2b3b8;
-    --accent: #5fd3a6;
-    --accent-contrast: #0b1a14;
-    --border: #2e3034;
+    --bg: #0d0e1a;
+    --surface: #161729;
+    --text: #ececf4;
+    --muted: #b4b4c8;        /* 9.5:1 on --bg */
+    --link: #c4b5fd;         /* 11:1 on --bg */
+    --tag: #93c5fd;          /* 11:1 on --bg */
+    --border: #2a2b45;
     --focus: #fb923c;
+    /* Lighter stops for dark backgrounds (each ≥ 6:1 on --bg) */
+    --text-grad: linear-gradient(120deg, #60a5fa, #a78bfa 50%, #f87171);
+    --blob-opacity: 0.32;
+    --glow: rgb(167 139 250 / 0.28);
   }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
 
 /* Hide content until a non-English dictionary is applied (max 1s, see i18n.js). */
 html.i18n-pending body { visibility: hidden; }
 
 body {
   margin: 0;
-  background: var(--bg);
   color: var(--text);
   font-family: var(--font);
   font-size: 1.0625rem;
@@ -48,11 +70,37 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  overflow-x: hidden;
 }
+
+/* ---------- Animated gradient background (CSS only) ---------- */
+/* Three blurred colour blobs drift slowly behind everything. They are
+   decoration only and sit under the content (z-index -1). */
+body::before,
+body::after,
+html::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  width: 42vmax;
+  height: 42vmax;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: var(--blob-opacity);
+  pointer-events: none;
+  will-change: transform;
+}
+body::before { background: var(--blue);   top: -14vmax; left: -10vmax; animation: drift-a 26s ease-in-out infinite alternate; }
+body::after  { background: var(--red);    bottom: -16vmax; right: -12vmax; animation: drift-b 30s ease-in-out infinite alternate; }
+html::after  { background: var(--purple); top: 35%; left: 45%; width: 30vmax; height: 30vmax; animation: drift-c 34s ease-in-out infinite alternate; }
+
+@keyframes drift-a { to { transform: translate(18vw, 22vh) scale(1.15); } }
+@keyframes drift-b { to { transform: translate(-20vw, -18vh) scale(1.1); } }
+@keyframes drift-c { from { transform: translate(-50%, -50%) scale(0.9); } to { transform: translate(-30%, -70%) scale(1.2); } }
 
 img { max-width: 100%; height: auto; display: block; }
 
-a { color: var(--accent); text-underline-offset: 0.18em; }
+a { color: var(--link); text-underline-offset: 0.18em; transition: color 0.2s ease; }
 a:hover { text-decoration-thickness: 2px; }
 
 :focus-visible {
@@ -62,10 +110,23 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5em; }
-h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); letter-spacing: -0.015em; }
 h2 { font-size: 1.35rem; }
 h3 { font-size: 1.1rem; }
 p  { margin: 0 0 1em; }
+
+/* Gradient text for the main heading of each page and the brand name. */
+main h1,
+.brand,
+.not-found .code {
+  background: var(--text-grad);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 9s ease-in-out infinite alternate;
+}
+@keyframes gradient-shift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 
 .container {
   width: 100%;
@@ -87,8 +148,8 @@ p  { margin: 0 0 1em; }
   left: 1rem; top: -4rem;
   z-index: 100;
   padding: 0.6rem 1rem;
-  background: var(--accent);
-  color: var(--accent-contrast);
+  background: var(--purple);
+  color: #fff;
   border-radius: var(--radius);
   font-weight: 600;
 }
@@ -97,9 +158,20 @@ p  { margin: 0 0 1em; }
 /* ---------- Header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
+}
+/* Thin animated gradient line under the header */
+.site-header::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: var(--grad);
+  background-size: 200% 100%;
+  animation: gradient-shift 9s ease-in-out infinite alternate;
+  opacity: 0.85;
 }
 
 .header-inner {
@@ -112,9 +184,8 @@ p  { margin: 0 0 1em; }
 }
 
 .brand {
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: var(--text);
+  font-weight: 800;
+  font-size: 1.15rem;
   text-decoration: none;
   margin-right: auto;
 }
@@ -129,7 +200,10 @@ p  { margin: 0 0 1em; }
   border: 1px solid var(--border);
   border-radius: var(--radius);
   cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
+.menu-toggle:hover { border-color: var(--purple); box-shadow: 0 0 0 3px var(--glow); }
+.menu-toggle svg path { transition: transform 0.3s var(--ease); transform-origin: center; }
 
 /* Without JS the menu toggle is useless, so show the nav instead. */
 html:not(.js) .menu-toggle { display: none; }
@@ -137,6 +211,8 @@ html:not(.js) .menu-toggle { display: none; }
 .site-nav { order: 3; width: 100%; display: none; }
 html:not(.js) .site-nav,
 .site-nav.is-open { display: block; }
+.site-nav.is-open { animation: menu-in 0.3s var(--ease); }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } }
 
 .site-nav ul {
   list-style: none; margin: 0; padding: 0.25rem 0 0.5rem;
@@ -144,45 +220,60 @@ html:not(.js) .site-nav,
 }
 
 .site-nav a {
+  position: relative;
   display: block;
   padding: 0.6rem 0.25rem;
   color: var(--text);
   text-decoration: none;
   border-bottom: 1px solid var(--border);
 }
-.site-nav a:hover { color: var(--accent); }
-.site-nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+.site-nav a:hover { color: var(--link); }
+.site-nav a[aria-current="page"] { color: var(--link); font-weight: 600; }
 
 .lang-switch {
   display: inline-flex;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
+  background: var(--surface);
 }
 .lang-switch button {
   min-width: 44px; min-height: 44px;
   padding: 0 0.6rem;
-  font: inherit; font-size: 0.85rem; font-weight: 600;
+  font: inherit; font-size: 0.85rem; font-weight: 700;
   color: var(--muted);
-  background: var(--surface);
+  background: transparent;
   border: 0;
   cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 .lang-switch button + button { border-left: 1px solid var(--border); }
 /* Keep the focus ring inside the rounded group so overflow:hidden cannot clip it (review R-4). */
 .lang-switch button:focus-visible { outline-offset: -3px; }
-.lang-switch button:hover { color: var(--text); }
+.lang-switch button:hover { color: var(--text); background: color-mix(in srgb, var(--purple) 10%, transparent); }
 .lang-switch button[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--accent-contrast);
+  background: var(--grad);
+  color: #fff;
 }
 
 @media (min-width: 720px) {
   .menu-toggle { display: none; }
-  .site-nav { display: block; order: 0; width: auto; }
+  .site-nav { display: block; order: 0; width: auto; animation: none; }
   .site-nav ul { flex-direction: row; gap: 1.25rem; padding: 0; }
   .site-nav a { border: 0; padding: 0.4rem 0; }
-  .site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent); }
+  /* Gradient underline that grows on hover and stays on the current page */
+  .site-nav a::after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: -2px;
+    height: 2px;
+    background: var(--grad);
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease);
+  }
+  .site-nav a:hover::after,
+  .site-nav a[aria-current="page"]::after { transform: scaleX(1); }
 }
 
 /* ---------- Main ---------- */
@@ -195,41 +286,104 @@ main:focus { outline: none; }
 
 /* Hero */
 .hero { display: grid; gap: 1.75rem; align-items: center; }
+
+/* Rotating gradient ring around the photo */
+.photo-ring {
+  position: relative;
+  width: 188px;
+  padding: 4px;
+  border-radius: 18px;
+  isolation: isolate;
+  overflow: hidden;
+}
+.photo-ring::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  background: conic-gradient(from 0deg, var(--blue), var(--purple), var(--red), var(--purple), var(--blue));
+  animation: spin 8s linear infinite;
+}
+.photo-ring:hover::before { animation-duration: 3s; }
+@keyframes spin { to { transform: rotate(1turn); } }
+
 .hero-photo {
-  width: 180px;
+  width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   border-radius: 14px;
-  border: 1px solid var(--border);
+  background: var(--surface);
 }
 @media (min-width: 720px) {
-  .hero { grid-template-columns: 240px 1fr; gap: 2.5rem; }
-  .hero-photo { width: 240px; }
+  .hero { grid-template-columns: 248px 1fr; gap: 2.5rem; }
+  .photo-ring { width: 248px; }
 }
+
+/* Typing effect: the full sentence stays in the DOM for screen readers and
+   search engines; the visible copy is typed by js/effects.js. Without JS the
+   source text is shown and the typed copy is hidden. */
+.typing .typed { display: none; }
+.js .typing .typed { display: inline; }
+.js .typing .typing-src {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.typing .typed::after {
+  content: "";
+  display: inline-block;
+  width: 2px; height: 1.1em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background: var(--purple);
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
 
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 
+/* Buttons: gradient fill + light sweep on hover */
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex; align-items: center;
   min-height: 44px;
-  padding: 0.55rem 1.1rem;
+  padding: 0.55rem 1.2rem;
   border-radius: var(--radius);
-  background: var(--accent);
-  color: var(--accent-contrast);
-  font-weight: 600;
+  background: var(--grad);
+  background-size: 160% 100%;
+  color: #fff;
+  font-weight: 700;
   text-decoration: none;
-  border: 2px solid var(--accent);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border: 0;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s ease, background-position 0.5s ease;
 }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgb(0 0 0 / 0.12); }
-.btn-ghost { background: transparent; color: var(--accent); }
+.btn::after {
+  content: "";
+  position: absolute; top: 0; bottom: 0; left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s var(--ease);
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px var(--glow); background-position: 100% 0; text-decoration: none; }
+.btn:hover::after { left: 120%; }
+
+/* Ghost button: gradient border, plain text */
+.btn-ghost {
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    var(--grad) border-box;
+  border: 2px solid transparent;
+  color: var(--link);
+}
 
 /* Lists */
 .dash-list { list-style: none; margin: 0; padding: 0; }
-.dash-list li { position: relative; padding-left: 1.4rem; margin-bottom: 0.6rem; }
+.dash-list li { position: relative; padding-left: 1.5rem; margin-bottom: 0.6rem; }
 .dash-list li::before {
-  content: ""; position: absolute; left: 0.2rem; top: 0.75em;
-  width: 0.6rem; height: 2px; background: var(--accent);
+  content: ""; position: absolute; left: 0.2rem; top: 0.72em;
+  width: 0.7rem; height: 3px; border-radius: 2px;
+  background: var(--grad);
 }
 
 /* Cards */
@@ -237,36 +391,69 @@ main:focus { outline: none; }
 @media (min-width: 720px) { .cards { grid-template-columns: repeat(2, 1fr); } }
 
 .card {
-  background: var(--surface);
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.25rem 1.4rem;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.35s var(--ease), box-shadow 0.35s ease, border-color 0.35s ease;
 }
-.card:hover { transform: translateY(-3px); border-color: var(--accent); }
+/* Gradient border that fades in on hover (mask keeps only the 1px ring). */
+.card::before {
+  content: "";
+  position: absolute; inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--grad);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.card:hover {
+  border-color: transparent;
+  box-shadow: 0 14px 34px var(--glow);
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px);
+}
+.card:hover::before { opacity: 1; }
 .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
 .tech { font-size: 0.92rem; color: var(--muted); }
-.tech > span:first-child { font-weight: 600; }
+.tech > span:first-child { font-weight: 700; color: var(--tag); }
 .more { margin-top: 1.5rem; }
 
 /* Timeline */
-.timeline { list-style: none; margin: 1.25rem 0 0; padding: 0 0 0 1.25rem; border-left: 2px solid var(--border); }
+.timeline { list-style: none; margin: 1.25rem 0 0; padding: 0 0 0 1.25rem; position: relative; }
+.timeline::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 2px; border-radius: 2px;
+  background: linear-gradient(var(--blue), var(--purple), var(--red));
+}
 .timeline li { position: relative; margin-bottom: 1.75rem; }
 .timeline li::before {
-  content: ""; position: absolute; left: calc(-1.25rem - 6px); top: 0.45em;
-  width: 10px; height: 10px; border-radius: 50%;
-  background: var(--accent);
+  content: ""; position: absolute; left: calc(-1.25rem - 5px); top: 0.45em;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--purple);
+  transition: transform 0.3s var(--ease), border-color 0.3s ease;
 }
+.timeline li:hover::before { transform: scale(1.3); border-color: var(--red); }
 
 /* Contact */
 .contact-list { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 1rem; }
 .contact-list li { display: grid; gap: 0.15rem; }
-.contact-list .label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.contact-list .label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
 .contact-list a { font-size: 1.1rem; word-break: break-word; }
 
 /* 404 */
 .not-found { text-align: center; }
-.not-found .code { font-size: 5rem; font-weight: 800; color: var(--accent); margin: 0; line-height: 1; }
+.not-found .code { font-size: 6rem; font-weight: 900; margin: 0; line-height: 1; display: inline-block; }
+.not-found .btn { margin-top: 0.5rem; }
 
 /* ---------- Footer ---------- */
 .site-footer {
@@ -274,22 +461,37 @@ main:focus { outline: none; }
   color: var(--muted);
   font-size: 0.92rem;
   padding: 1.25rem 0;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
 }
 .site-footer p { margin: 0; }
 
-/* ---------- Animations ---------- */
-@keyframes rise {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: none; }
+/* ---------- Scroll reveal (classes added by js/effects.js) ---------- */
+/* Uses the separate `translate` property so it never fights the card's
+   hover/tilt `transform`. */
+.reveal {
+  opacity: 0;
+  translate: 0 24px;
 }
-main > * { animation: rise 0.5s ease both; }
-main > *:nth-child(2) { animation-delay: 0.08s; }
-main > *:nth-child(3) { animation-delay: 0.16s; }
-main > *:nth-child(n+4) { animation-delay: 0.24s; }
+.reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.7s var(--ease), translate 0.7s var(--ease),
+              transform 0.35s var(--ease), box-shadow 0.35s ease, border-color 0.35s ease;
+  transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s, 0s, 0s;
+}
 
+/* Printing never scrolls, so nothing may stay hidden by the reveal effect. */
+@media print {
+  .reveal { opacity: 1 !important; translate: none !important; }
+  body::before, body::after, html::after { display: none; }
+}
+
+/* ---------- Reduced motion: no movement at all ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
   }
+  .reveal { opacity: 1; translate: none; }
+  .card, .card:hover { transform: none; }
 }

@@ -92,6 +92,9 @@
     document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(btn.getAttribute('data-lang-btn') === lang));
     });
+
+    // Lets js/effects.js re-run language-dependent effects (typing line).
+    document.dispatchEvent(new CustomEvent('i18n:applied', { detail: { lang: lang } }));
   }
 
   function reveal() {

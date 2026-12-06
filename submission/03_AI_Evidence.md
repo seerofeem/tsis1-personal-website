@@ -21,6 +21,7 @@
 | E5 | Testing / deployment | "I signed up… do the rest… make it public" | Public GitHub repo, hosting account, upload, deployed tests | CAPTCHA could not be passed by AI; host sets a cookie | I solved the CAPTCHA myself; privacy text corrected | Deployed tests TC-15–TC-18 passed |
 | E6 | Review | Agentic review against requirements, security, a11y, maintainability | 14 findings | Some suggestions were wrong for this host | 9 accepted, 1 corrected, 3 rejected, 1 deferred | Each finding checked by code reading / browser test |
 | E7 | Refactoring | Apply accepted review findings | Fixes in JS, CSS, .htaccess, check script | Fix for R-1 had to keep shared links working | Stored + stripped `?lang=` | DOM tests `afterSharedLink`, `afterRace` |
+| E8 | Redesign (after launch) | Red/blue/purple style and more animations, "grill me" | Palette, animated background, scroll reveal, typing line, hover tilt | Reveal cancelled the hover tilt; typing restarted once; reveal looked broken in headless screenshots | Moved reveal to `translate`; skip duplicate typing; verified in real Chrome | TC-20 – TC-23 |
 
 ---
 
@@ -178,6 +179,32 @@ afterRace:       { lang: "en", stored: "en", h1: "Hi, I'm Arsen" }
 ```
 
 **My evaluation:** The fixes were small and targeted, each with a comment pointing to the review ID, and each was tested before commit. One honesty issue appeared in the review documentation. The agent first wrote that R-1 had been "reproduced", when it had only been confirmed by reading the code. It corrected the text itself before publishing. This is why I check AI-written evidence: claims about testing must match what was actually run.
+
+---
+
+## E8 — Visual redesign (after launch)
+**Prompt (exact):**
+> i want to improve style and animations  inside site with colors: red,blue, purple and more animations inside the site grill-me
+
+**Response (exact):** the agent asked four multiple-choice questions:
+1. *How should red, blue and purple be combined in the site's look?* Gradient accent (Recommended) · One color per section · Purple main + red/blue highlights. **I chose: Gradient accent.**
+2. *Which background theme should the site use?* Dark only, neon glow (Recommended) · Follow system (light + dark) · Dark + manual toggle. **I chose: Follow system (light + dark).**
+3. *Which animations do you want?* Animated gradient background · Scroll reveal · Typing effect on hero · Hover effects. **I chose all four.**
+4. *How intense should the animations be?* Noticeable but calm (Recommended) · Bold / flashy · Subtle. **I chose: Noticeable but calm.**
+
+Then:
+> Decisions are set. I'll build them as iteration 3. Constraints still apply: text keeps WCAG contrast in both themes, the CSP stays strict (no inline styles or scripts), and everything turns off under "reduce motion". New file: `js/effects.js`.
+
+During testing it reported:
+> Fixing a conflict: the reveal transform would cancel the card hover tilt. Switching reveal to the separate `translate` property.
+
+> Typing finishes. One issue remains: it restarts once when the English dictionary loads. Fix: skip the restart when the text is unchanged.
+
+> In real Chrome it works. At 375 px the 2 hidden cards are below the frame's viewport and reveal on scroll, which is correct. The headless failure is a virtual-time artifact. I'm adding a print safety rule and testing reduced motion.
+
+> Reduced motion works: no reveal classes are added and the full line shows at once.
+
+**My evaluation:** The agent turned a vague style wish into four concrete decisions and kept the earlier requirements (contrast, CSP, reduced motion) instead of trading them for effects. It chose button colours by measured contrast, not by look. It also caught two of its own regressions before release. It did not "fix" the headless-only reveal problem by removing the animation; it confirmed in a real browser that the behaviour was correct. Some screenshot tools still capture content below the fold before it appears, which is noted as a limitation.
 
 ---
 

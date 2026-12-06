@@ -94,3 +94,10 @@ Render them on https://mermaid.live or directly in GitHub, which renders Mermaid
 | Mermaid syntax for diagrams | `docs/diagrams` | Mermaid is MIT; only the syntax is used |
 | No third-party JS/CSS libraries | — | — |
 | Code written by the author with Claude Code (Anthropic) | `site/` | Released by the author under MIT |
+
+**DD-04: Animations as progressive enhancement (iteration 3).**
+- *Chosen:* the background blobs, gradient text, hover effects and photo ring are pure CSS. Scroll reveal, the typing line and the card tilt live in a separate `js/effects.js` that only adds classes and CSS variables (via `style.setProperty`, which the CSP allows). Without JS, or with *reduce motion* turned on, every element is shown in its final state.
+- *Pros:* no animation library, so the CSP stays `default-src 'self'` and the page weight stays small. Accessibility is kept: the typed text is a decorative `aria-hidden` copy, while the full sentence stays in the DOM for screen readers and no-JS visitors. All motion stops under `prefers-reduced-motion`.
+- *Cons:* reveal depends on `IntersectionObserver`. Content below the fold stays hidden until it is scrolled into view, so print styles force it visible. Some headless tools capture it before it appears.
+
+**Colour palette (iteration 3).** Gradient fill: `#1d4ed8` blue → `#7c3aed` purple → `#dc2626` red. White button text on each stop: 6.7 / 5.7 / 4.8 : 1. Gradient text uses darker stops on the light theme and lighter stops (`#60a5fa`, `#a78bfa`, `#f87171`) on the dark theme, each ≥ 4.5 : 1 on its background. Body text never sits on the gradient.

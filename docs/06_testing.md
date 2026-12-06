@@ -30,6 +30,10 @@
 | TC-16 Kazakh glyphs on deployed site | Deployed / i18n | Open `?lang=kk` on host | ә ғ қ ң ө ұ ү һ і render correctly | **Pass** | `docs/evidence/deployed_home_kk_1280.jpg` ("Сәлем, мен Арсенмін", "ҚБТУ", "Қазақстан") |
 | TC-17 Custom 404 on host | Deployed / error handling | Open `/no-such-page` and `/img/` | Custom page with styles and home link, in the chosen language | **Pass** | Status 404 and 403, both serve the custom page; `deployed_404_ru.jpg` |
 | TC-18 All pages and assets on host | Deployed | Fetch all 6 pages and 7 assets; open pages in kk/ru/en | All 200; correct language; no console errors from the site | **Pass** | Fetch results all 200; `deployed_education_ru_1280.jpg`, `deployed_projects_en_desktop.jpg`; headless DOM of `http://…/contact.html?lang=ru` → `lang="ru"`, h1 "Контакты" |
+| TC-20 Iteration 3: animations work | Visual / regression | Load home and projects in Chrome; hover a card; scroll | Hero line types itself in the chosen language; cards tilt and show a gradient border; sections reveal on scroll | **Pass** | `docs/evidence/v3_home_kk_dark.jpg`; DOM test: `typed` = full sentence, 5/5 `.reveal.is-visible` at 768 px |
+| TC-21 Iteration 3: light theme contrast | Accessibility | Render with light colour scheme | Text readable, gradients use dark stops | **Pass** | `docs/evidence/v3_home_light_ru.png` |
+| TC-22 Iteration 3: reduced motion | Accessibility | Chrome `--force-prefers-reduced-motion` | No reveal classes, full hero text immediately, no animation | **Pass** | Headless DOM dump: no `reveal` class; `typed` holds the full sentence |
+| TC-23 Iteration 3: responsive | Responsive | Harness 375 / 768 px, kk | No horizontal overflow | **Pass** | `docs/evidence/v3_responsive_kk.png` (scrollWidth 375 / 768) |
 | TC-19 Manual user test | Usability | Another person uses the site on their phone (task: "find Arsen's university and switch to Kazakh") | Task completed without help | _pending (author + one other person)_ | |
 
 ## 6.3 Requirements traceability
@@ -52,6 +56,7 @@
 | D-01 | Screenshot review (TC-08) | Top padding of `<main>` was ignored: the `.container` class shorthand `padding` overrode the `main` element rule, so the photo touched the header | Selector changed to `main.container` | included in first usable version |
 | D-02 | Screenshot review (TC-07) | Mobile screenshot looked clipped at 390 px | Investigation showed the clipping came from headless Chrome's minimum window width, not the site; added `tools/viewport.html` harness to measure real overflow (none) | `tools/viewport.html` |
 | D-03 | Agentic review R-2, verified on host | The privacy statement said "no cookies", but InfinityFree's anti-bot page sets a `__test` cookie (6 h) | Privacy text and footer changed in all 3 languages to disclose the host cookie | `fix: disclose host security cookie in privacy statement` |
+| D-05 | Self-review of iteration 3 | The reveal effect used `transform`, which cancelled the card hover tilt; the typing line restarted once when the English dictionary loaded | Reveal moved to the separate `translate` property; typing skips a restart when the text is unchanged | `feat: gradient palette and animations (iteration 3)` |
 | D-04 | Agentic review R-1 | A shared `?lang=` link overrode the visitor's later choice on reload | Saved and removed from the URL | `fix: apply agentic review findings` |
 
 ## 6.5 Security and dependability review

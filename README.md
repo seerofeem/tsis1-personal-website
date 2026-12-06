@@ -10,8 +10,9 @@ A static personal website in **Kazakh, Russian and English**, built through a do
 ```
 site/                 Deployable website (upload the contents of this folder to htdocs/)
   *.html              Pages: index, education, projects, about, contact, 404
-  css/style.css       Single stylesheet (mobile-first, light/dark, reduced motion)
+  css/style.css       Single stylesheet (blue/purple/red gradient palette, animations, light/dark, reduced motion)
   js/i18n.js          Language switcher + mobile menu (no dependencies)
+  js/effects.js       Scroll reveal, typing hero line, card tilt (progressive enhancement)
   i18n/{en,ru,kk}.json  All visible text, one dictionary per language
   img/                Own photo (EXIF stripped) and favicon
   .htaccess           HTTPS redirect, 404 page, UTF-8, security headers, caching
