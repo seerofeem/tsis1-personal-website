@@ -2,7 +2,7 @@
 
 A static personal website in **Kazakh, Russian and English**, built through a documented vibe-coding workflow and hosted on InfinityFree.
 
-- **Live site:** _https://&lt;subdomain&gt; — added after deployment_
+- **Live site:** https://arsenbekeshov.freedev.app
 - **Author:** Arsen Bekeshov, KBTU, Computer Engineering & Software
 - **AI assistant used:** Claude Code (CLI), model Claude Opus 5.5
 
@@ -21,6 +21,8 @@ docs/                 Engineering evidence: requirements, privacy, design, UML, 
 tools/
   check_i18n.py       Static checks: keys, translations, a11y basics, links, private data
   viewport.html       Responsive test harness (fixed-width iframes)
+  build_pdf.py        Builds submission/01_Report.pdf and 03_AI_Evidence.pdf (needs: pip install markdown; Chrome)
+submission/           Files handed in: 01_Report.pdf, 03_AI_Evidence.pdf, 04_Demo.txt
 AGENTS.md             Instructions for AI coding agents working in this repository
 ```
 

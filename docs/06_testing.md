@@ -26,10 +26,10 @@
 | TC-12 Graceful failure | Error handling | Remove `kk.json`, open `?lang=kk` | Page stays usable in English, no blank page | **Pass** | Headless DOM dump: `<html lang="en">`, h1 "Hi, I'm Arsen" |
 | TC-13 Browser compatibility | Compatibility | Open About page in Edge (ru) and Chrome | Same layout and text | **Pass** | `docs/evidence/edge_about_ru_1280.png` |
 | TC-14 Privacy scan | Privacy | `check_i18n.py` regex scan for phone, birth date, GPA; photo EXIF stripped | None found | **Pass** | Script output; Pillow re-save showed empty EXIF |
-| TC-15 HTTPS on deployed site | Deployed / security | Open `http://` URL | Redirect to `https://`, valid certificate | _pending deploy_ | |
-| TC-16 Kazakh glyphs on deployed site | Deployed / i18n | Open `?lang=kk` on host | ә ғ қ ң ө ұ ү һ і render; `Content-Type: charset=UTF-8` | _pending deploy_ | |
-| TC-17 Custom 404 on host | Deployed / error handling | Open `/no-such-page` | Custom 404 page with styles and home link | _pending deploy_ | |
-| TC-18 All pages and assets on host | Deployed | Open each page in 3 languages, check photo/CSS/JS load | No missing assets, no console errors | _pending deploy_ | |
+| TC-15 HTTPS on deployed site | Deployed / security | Open `http://arsenbekeshov.freedev.app/` | Redirect to `https://`, valid certificate | **Pass** | Browser redirected to `https://arsenbekeshov.freedev.app/`; headers include CSP and `X-Frame-Options: DENY` |
+| TC-16 Kazakh glyphs on deployed site | Deployed / i18n | Open `?lang=kk` on host | ә ғ қ ң ө ұ ү һ і render correctly | **Pass** | `docs/evidence/deployed_home_kk_1280.jpg` ("Сәлем, мен Арсенмін", "ҚБТУ", "Қазақстан") |
+| TC-17 Custom 404 on host | Deployed / error handling | Open `/no-such-page` and `/img/` | Custom page with styles and home link, in the chosen language | **Pass** | Status 404 and 403, both serve the custom page; `deployed_404_ru.jpg` |
+| TC-18 All pages and assets on host | Deployed | Fetch all 6 pages and 7 assets; open pages in kk/ru/en | All 200; correct language; no console errors from the site | **Pass** | Fetch results all 200; `deployed_education_ru_1280.jpg`, `deployed_projects_en_desktop.jpg`; headless DOM of `http://…/contact.html?lang=ru` → `lang="ru"`, h1 "Контакты" |
 | TC-19 Manual user test | Usability | Another person uses the site on their phone (task: "find Arsen's university and switch to Kazakh") | Task completed without help | _pending (author + one other person)_ | |
 
 ## 6.3 Requirements traceability
@@ -38,19 +38,21 @@
 | AC-01 Overview visible on mobile | FR-01, NFR-01 | TC-07 | Pass |
 | AC-02 Language switch updates text, title, lang | FR-02, NFR-08 | TC-02, TC-03, TC-05, TC-06 | Pass |
 | AC-03 Language persists | FR-02 | TC-04 | Pass |
-| AC-04 Education history shown | FR-03 | TC-01, TC-18 | Pass (local) |
-| AC-05 Subjects with descriptions | FR-04 | TC-06, TC-18 | Pass (local) |
+| AC-04 Education history shown | FR-03 | TC-01, TC-18 | Pass |
+| AC-05 Subjects with descriptions | FR-04 | TC-06, TC-18 | Pass |
 | AC-06 Projects with tech, safe external links | FR-06, NFR-05 | TC-11 | Pass |
 | AC-07 No horizontal scroll, mobile menu | NFR-01, NFR-02 | TC-07, TC-08, TC-09 | Pass |
 | AC-08 Contact links and privacy statement | FR-08, NFR-04 | TC-01, TC-14 | Pass |
 | AC-09 Keyboard, skip link, alt text | NFR-03 | TC-10 | Pass |
-| AC-10 Custom 404 | FR-10 | TC-17 | _pending deploy_ |
+| AC-10 Custom 404 | FR-10 | TC-17 | Pass |
 
 ## 6.4 Defects found and corrected
 | ID | Found by | Defect | Correction | Commit |
 |---|---|---|---|---|
 | D-01 | Screenshot review (TC-08) | Top padding of `<main>` was ignored: the `.container` class shorthand `padding` overrode the `main` element rule, so the photo touched the header | Selector changed to `main.container` | included in first usable version |
 | D-02 | Screenshot review (TC-07) | Mobile screenshot looked clipped at 390 px | Investigation showed the clipping came from headless Chrome's minimum window width, not the site; added `tools/viewport.html` harness to measure real overflow (none) | `tools/viewport.html` |
+| D-03 | Agentic review R-2, verified on host | The privacy statement said "no cookies", but InfinityFree's anti-bot page sets a `__test` cookie (6 h) | Privacy text and footer changed in all 3 languages to disclose the host cookie | `fix: disclose host security cookie in privacy statement` |
+| D-04 | Agentic review R-1 | A shared `?lang=` link overrode the visitor's later choice on reload | Saved and removed from the URL | `fix: apply agentic review findings` |
 
 ## 6.5 Security and dependability review
 | Area | Status |
