@@ -26,6 +26,7 @@
 | E10 | Bug fix + polish | Name/header shifts between pages; letter-appearing effect on all text | Diagnosis by measurement; character reveal | The cause was not the font but the scrollbar | `scrollbar-gutter: stable`; font preload; letter spans restored to plain text | TC-30, TC-31 |
 | E11 | Performance debugging | "lagging when I go between sections" | Measurement harness, 5 causes found and fixed | First attempt to measure in background tab gave 1 fps (throttling), headless gave no frames | Measured in a foreground tab; before/after numbers | TC-33 |
 | E12 | User feedback + feature | Friend sees no animations; contact logos in the top bar | Diagnosis (reduce-motion setting), new motion policy, logo links | Placement and Telegram username were unclear | Asked; placed at the top right after the languages | TC-35, TC-36 |
+| E13 | Bug report + revert | mailto not working; then remove the added buttons | Root cause on the PC (Outlook not set up); fallback added, then reverted | Fallback buttons looked bad to me | Restored previous files from git; limitation documented | TC-39 |
 
 ---
 
@@ -283,6 +284,18 @@ The agent's first reply (exact):
 It asked about the friend's device (**Computer**), the reduced-motion policy (**Keep gentle fades**), the platforms (**GitHub, LinkedIn, Email, Telegram**) and the placement. I corrected myself: **"on the right top imean"**. It then asked where on the right exactly (**after the languages**), for my Telegram username (**@seerofeem**), and for permission to download the logos (**yes**).
 
 **My evaluation:** The agent connected my friend's report to a real browser setting instead of assuming a bug, and asked me before changing an accessibility rule. When my placement request was unclear (I wrote "left" but meant "right"), it asked instead of guessing. It downloaded only small CC0 logo files after I approved, checked them for scripts, and recorded the trademarks in the licence table.
+
+---
+
+## E13 — Email link: fallback added, then removed on my request
+**Prompts (exact):**
+> mailto isnt working
+
+> delete buttons please they look awful "copy" and "write gmail" leave only if i click email button i go straight to mailto, and leave contacts section with email as it was
+
+**What happened:** The agent checked the live link (correct `mailto:`, clickable, not blocked). It then read the Windows setting and found that my computer opens mailto links in Outlook desktop, which is not set up. It added a copy-on-click note plus Copy and Gmail buttons (v1.7). I did not like how the buttons looked, so it restored the exact previous files from git (v1.8) and documented the mail-app dependency as a known limitation.
+
+**My evaluation:** Finding the real cause (my mail app, not the site) was useful. The added buttons solved the problem but did not fit my design, and the decision was mine. The agent reverted cleanly by restoring the earlier version from git, not by hand-editing, and kept the history in the defect log.
 
 ---
 

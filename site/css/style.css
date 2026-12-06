@@ -415,40 +415,6 @@ html:not(.js) .site-nav,
 .contact-linkedin .contact-icon { background: #0a66c2; }
 .contact-telegram .contact-icon { background: #229ed9; }
 
-/* ---------- Email actions + toast (js/i18n.js) ---------- */
-.contact-list .contact-actions { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.35rem; }
-.chip {
-  display: inline-flex; align-items: center;
-  min-height: 36px;
-  padding: 0.3rem 0.85rem;
-  font: inherit; font-size: 0.9rem; font-weight: 600;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  text-decoration: none;
-  cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-.chip:hover { border-color: var(--purple); color: var(--link); }
-.toast {
-  position: fixed;
-  left: 50%; bottom: 1.5rem;
-  z-index: 100;
-  max-width: calc(100vw - 2rem);
-  padding: 0.7rem 1.1rem;
-  border-radius: 12px;
-  color: #fff;
-  background: var(--grad);
-  box-shadow: 0 10px 30px var(--glow);
-  font-weight: 600;
-  transform: translate(-50%, 1rem);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-.toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
-
 /* ---------- Main ---------- */
 main.container { flex: 1; padding-top: 2.5rem; padding-bottom: 3rem; }
 main:focus { outline: none; }

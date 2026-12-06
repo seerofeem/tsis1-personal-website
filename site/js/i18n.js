@@ -13,7 +13,6 @@
   var REVEAL_TIMEOUT_MS = 1000;
   var root = document.documentElement;
   var cache = {};
-  var currentDict = {};
 
   // Dictionaries live next to js/, resolved from this script's own URL so the
   // 404 page works at any path depth.
@@ -69,7 +68,6 @@
   }
 
   function applyTranslations(dict, lang) {
-    currentDict = dict;
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var value = dict[el.getAttribute('data-i18n')];
       // Unchanged text is left alone, so effects running on it (e.g. the
@@ -150,60 +148,6 @@
     });
   }
 
-
-  /* ---------- Email: copy as a fallback for missing mail apps ---------- */
-  // mailto: links do nothing on many computers (e.g. Windows opens an Outlook
-  // that is not set up). Clicking any email link therefore also copies the
-  // address and shows a short note; the Copy button only copies (D-12).
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text);
-    }
-    return new Promise(function (resolve, reject) {
-      var area = document.createElement('textarea');
-      area.value = text;
-      area.setAttribute('readonly', '');
-      area.className = 'visually-hidden';
-      document.body.appendChild(area);
-      area.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) { /* ignore */ }
-      area.remove();
-      if (ok) resolve(); else reject(new Error('copy failed'));
-    });
-  }
-
-  var toastTimer = null;
-  function showToast(message) {
-    var toast = document.querySelector('.toast');
-    if (!toast) {
-      toast = document.createElement('div');
-      toast.className = 'toast';
-      toast.setAttribute('role', 'status');
-      toast.setAttribute('aria-live', 'polite');
-      document.body.appendChild(toast);
-    }
-    toast.textContent = message;
-    toast.classList.add('is-shown');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove('is-shown'); }, 3500);
-  }
-
-  function initEmailCopy() {
-    function copied() { showToast(currentDict['contact.copied'] || 'Email copied: arsbekeshov@gmail.com'); }
-    document.querySelectorAll('[data-email-link]').forEach(function (link) {
-      link.addEventListener('click', function () {
-        // The mailto navigation still happens; copying is extra.
-        copyText(link.getAttribute('href').replace(/^mailto:/, '')).then(copied, function () {});
-      });
-    });
-    document.querySelectorAll('[data-copy-email]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        copyText(btn.getAttribute('data-copy-email')).then(copied, function () {});
-      });
-    });
-  }
-
   // Runs before <body> is parsed.
   var initial = detectLanguage();
   if (initial !== FALLBACK) {
@@ -215,7 +159,6 @@
   document.addEventListener('DOMContentLoaded', function () {
     initMenu();
     initSwitcher();
-    initEmailCopy();
     setLanguage(initial);
   });
 })();

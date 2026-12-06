@@ -121,8 +121,5 @@
   "nf.title": "Page not found",
   "nf.text": "This page does not exist or has been moved.",
   "nf.home": "Back to the home page",
-  "contact.telegram": "Telegram",
-  "contact.copy": "Copy",
-  "contact.copied": "Email copied: arsbekeshov@gmail.com",
-  "contact.gmail": "Write in Gmail"
+  "contact.telegram": "Telegram"
 }

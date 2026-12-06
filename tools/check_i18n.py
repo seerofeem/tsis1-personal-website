@@ -20,8 +20,6 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent / "site"
 LANGS = ["en", "ru", "kk"]
 TITLE_PAGES = {"home", "education", "projects", "about", "contact", "404"}
-# Keys read only from JavaScript (not via data-i18n in HTML)
-JS_KEYS = {"contact.copied"}
 
 errors = []
 
@@ -147,7 +145,7 @@ def main():
                 if local and not target.exists():
                     fail(f"{name}: broken local {attr} '{ref}'")
 
-    unused = set(dicts["en"]) - used - JS_KEYS - {f"title.{p}" for p in TITLE_PAGES} - {f"desc.{p}" for p in TITLE_PAGES}
+    unused = set(dicts["en"]) - used - {f"title.{p}" for p in TITLE_PAGES} - {f"desc.{p}" for p in TITLE_PAGES}
     if unused:
         fail(f"Unused dictionary keys: {sorted(unused)}")
 
