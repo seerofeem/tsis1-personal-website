@@ -298,7 +298,7 @@ It asked about the friend's device (**Computer**), the reduced-motion policy (**
 Follow-up prompt (exact):
 > make a mailto button to send email cause its not working fix only one on top right and not in contacts section
 
-The agent changed only the top-right email icon (all 6 pages) to open Gmail's compose window in a new tab and kept `mailto:` in the Contact section (v1.9).
+The agent changed only the top-right email icon (all 6 pages) to open Gmail's compose window in a new tab and kept `mailto:` in the Contact section (v1.9). After my next prompt (exact: "same with email link on contacts section") the Contact address got the same Gmail link (v1.10).
 
 **My evaluation:** Finding the real cause (my mail app, not the site) was useful. The added buttons solved the problem but did not fit my design, and the decision was mine. The agent reverted cleanly by restoring the earlier version from git, not by hand-editing, and kept the history in the defect log.
 
