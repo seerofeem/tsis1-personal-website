@@ -14,6 +14,8 @@ AddCharset UTF-8 .html .css .js .json .svg
 
 # --- Custom error page ---
 ErrorDocument 404 /404.html
+# Directory URLs such as /img/ return 403 because of -Indexes; show the same friendly page.
+ErrorDocument 403 /404.html
 
 # --- No directory listings ---
 Options -Indexes
@@ -30,8 +32,9 @@ Options -Indexes
 # --- Caching for static assets ---
 <IfModule mod_expires.c>
   ExpiresActive On
-  ExpiresByType text/css "access plus 7 days"
-  ExpiresByType application/javascript "access plus 7 days"
+  # Short lifetime: asset URLs are not versioned, so stale CSS/JS must expire quickly after a deploy.
+  ExpiresByType text/css "access plus 1 hour"
+  ExpiresByType application/javascript "access plus 1 hour"
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"
   ExpiresByType application/json "access plus 1 hour"

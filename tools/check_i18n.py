@@ -149,10 +149,27 @@ def main():
     if unused:
         fail(f"Unused dictionary keys: {sorted(unused)}")
 
+    # Shared header/footer must be identical on every page (review finding R-7).
+    # Allowed differences: aria-current on the active link and root-relative
+    # paths on 404.html.
+    def chrome_blocks(text):
+        blocks = re.findall(r"<header\b.*?</header>|<footer\b.*?</footer>", text, re.S)
+        norm = "\n".join(blocks)
+        norm = norm.replace(' aria-current="page"', "")
+        return re.sub(r'(href|src)="/', r'\1="', norm)
+
+    reference = chrome_blocks((SITE / "index.html").read_text(encoding="utf-8"))
+    for page in pages:
+        if chrome_blocks(page.read_text(encoding="utf-8")) != reference:
+            fail(f"{page.name}: header/footer differs from index.html")
+        if page.name != "404.html" and page.read_text(encoding="utf-8").count('aria-current="page"') != 1:
+            fail(f"{page.name}: expected exactly one aria-current=\"page\" link")
+
     private = [
-        (re.compile(r"\+?7[\s(-]*7\d{2}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}"), "phone number"),
+        # +7 / 8 followed by a 7xx mobile prefix, with any separators
+        (re.compile(r"(\+?7|\b8)[\s(-]*7\d{2}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}"), "phone number"),
         (re.compile(r"17\s*(April|апреля|сәуір)|2005-04-17|17\.04\.2005", re.I), "birth date"),
-        (re.compile(r"\bGPA\b", re.I), "GPA"),
+        (re.compile(r"\bGPA\b|средний балл|орташа балл|\bоценки:\s*\d", re.I), "GPA / grades"),
     ]
     for f in SITE.rglob("*"):
         if f.suffix in {".html", ".json", ".js", ".css"}:

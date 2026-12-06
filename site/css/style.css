@@ -169,6 +169,8 @@ html:not(.js) .site-nav,
   cursor: pointer;
 }
 .lang-switch button + button { border-left: 1px solid var(--border); }
+/* Keep the focus ring inside the rounded group so overflow:hidden cannot clip it (review R-4). */
+.lang-switch button:focus-visible { outline-offset: -3px; }
 .lang-switch button:hover { color: var(--text); }
 .lang-switch button[aria-pressed="true"] {
   background: var(--accent);

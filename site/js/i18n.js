@@ -32,8 +32,22 @@
   }
 
   function detectLanguage() {
-    var fromUrl = new URLSearchParams(location.search).get('lang');
-    if (isSupported(fromUrl)) return fromUrl;
+    // A shared link such as ?lang=ru wins once: it is saved as the visitor's
+    // choice and then removed from the address bar, so later clicks and
+    // reloads are not overridden by a stale URL parameter (review finding R-1).
+    var params = new URLSearchParams(location.search);
+    var fromUrl = (params.get('lang') || '').toLowerCase();
+    if (params.has('lang')) {
+      params.delete('lang');
+      var query = params.toString();
+      try {
+        history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+      } catch (e) { /* ignore */ }
+    }
+    if (isSupported(fromUrl)) {
+      store(fromUrl);
+      return fromUrl;
+    }
     var stored = readStored();
     if (isSupported(stored)) return stored;
     var browser = (navigator.language || '').slice(0, 2).toLowerCase();
@@ -84,10 +98,15 @@
     root.classList.remove('i18n-pending');
   }
 
+  var requestSeq = 0;
+
   function setLanguage(lang) {
     if (!isSupported(lang)) lang = FALLBACK;
+    // Only the latest request may render, so fast RU→KK clicks cannot end
+    // with an older response on screen (review finding R-3).
+    var mySeq = ++requestSeq;
     return loadDictionary(lang)
-      .then(function (dict) { applyTranslations(dict, lang); })
+      .then(function (dict) { if (mySeq === requestSeq) applyTranslations(dict, lang); })
       .catch(function (err) {
         // Graceful failure: the inline English text stays visible.
         console.warn('[i18n] Could not load "' + lang + '":', err.message);
