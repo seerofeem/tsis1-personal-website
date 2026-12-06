@@ -3,8 +3,8 @@ Software Engineering - TSIS #01 - Bekeshov Arsen
 
 Public HTTPS URL:      https://arsenbekeshov.freedev.app
 Repository:            https://github.com/seerofeem/tsis1-personal-website
-Final release:         tag v1.1 (iteration 3: gradient palette + animations)
-Final commit ID:       ac89fc0a82e54bdc3d8d2b8044231f9f694ee606
+Final release:         tag v1.2 (iteration 4: display font, interactive background, text effects)
+Final commit ID:       cb55866393d8f5cbed7373bc45e47e40174cbc46
 Launch date:           06.12.2026
 Vibe-coding platform:  Claude Code (Anthropic), model Claude Opus 5.5
 
@@ -26,5 +26,7 @@ Known limitations
 4. No server access (no SSH / Git deploy): releases are uploaded manually via File Manager.
 5. If a dictionary file fails to load, the page falls back to English but the stored
    language choice is kept, so the next page retries it (review finding R-10, deferred).
+7. The particle net and mouse effects use continuous animation on desktop (more CPU/battery);
+   they are disabled under 'reduce motion' and reduced on touch devices.
 6. Header/footer markup is duplicated in 6 HTML files; tools/check_i18n.py detects drift,
    but there is no generator.
