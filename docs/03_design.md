@@ -25,7 +25,7 @@ Every page has the same header (name/logo, nav, ҚАЗ | РУС | ENG switch) an
 │  ── Now ──────────────────────────────────────────────────   │
 │  • Co-founder, AID   • Freelance Python dev   • KBTU, 3rd yr  │
 ├──────────────────────────────────────────────────────────────┤
-│ © 2026 Arsen Bekeshov · No cookies, no tracking               │
+│ © 2026 Arsen Bekeshov · No analytics, no tracking               │
 └──────────────────────────────────────────────────────────────┘
 ```
 **Mobile (< 720 px)**

@@ -10,9 +10,8 @@
   "nav.contact": "Contact",
   "lang.label": "Choose language",
   "footer.copy": "© 2026 Arsen Bekeshov",
-  "footer.note": "No cookies, no tracking.",
+  "footer.note": "No analytics, no tracking.",
   "footer.privacy": "Privacy",
-
   "title.home": "Arsen Bekeshov — AI & Python developer, KBTU student",
   "desc.home": "Personal website of Arsen Bekeshov: Computer Engineering student at KBTU, freelance Python developer and co-founder of the AID startup.",
   "home.hello": "Hi, I'm Arsen",
@@ -27,7 +26,6 @@
   "home.now.3": "3rd-year student at KBTU, graduating in 2028",
   "home.langs.title": "Languages I speak",
   "home.langs.text": "Kazakh (native), Russian (proficient), English (advanced, IELTS 7.0)",
-
   "title.education": "Education — Arsen Bekeshov",
   "desc.education": "Education of Arsen Bekeshov: KBTU, Computer Engineering & Software; Nazarbayev Intellectual School; completed subjects.",
   "edu.title": "Education",
@@ -55,7 +53,6 @@
   "subj.ds.text": "Cleaning, analysing and visualising data with Python.",
   "subj.fuzzy.name": "Fuzzy Logic & Neural Networks",
   "subj.fuzzy.text": "Fuzzy inference systems and the basics of neural networks, from perceptrons to multilayer models.",
-
   "title.projects": "Projects — Arsen Bekeshov",
   "desc.projects": "Projects and experience of Arsen Bekeshov: AI agents, Telegram bots, web apps, cloud deployment.",
   "proj.title": "Projects",
@@ -90,7 +87,6 @@
   "exp.tutor.name": "English Tutor",
   "exp.tutor.period": "January – June 2024 · Almaty",
   "exp.tutor.text": "Prepared students for IELTS and the UNT English exam, from pre-intermediate to advanced level.",
-
   "title.about": "About — Arsen Bekeshov",
   "desc.about": "Hobbies, extracurricular activities, achievements and future plans of Arsen Bekeshov.",
   "about.title": "About me",
@@ -110,7 +106,6 @@
   "about.plans.text1": "Graduate from KBTU in 2028 with a strong portfolio in AI and backend development.",
   "about.plans.text2": "Work as an AI engineer for international companies, remotely or abroad, helping businesses put AI to real use.",
   "about.plans.text3": "Keep growing AID into a product that small businesses in Kazakhstan rely on.",
-
   "title.contact": "Contact — Arsen Bekeshov",
   "desc.contact": "How to contact Arsen Bekeshov: email, LinkedIn, GitHub. Privacy statement.",
   "contact.title": "Contact",
@@ -120,8 +115,7 @@
   "contact.github": "GitHub",
   "contact.newtab": "(opens in a new tab)",
   "privacy.title": "Privacy statement",
-  "privacy.text": "This site does not use cookies, analytics or tracking. Your language choice is saved only in your own browser. Personal details such as my phone number, address and grades are intentionally not published.",
-
+  "privacy.text": "This site does not use analytics or tracking and sets no cookies of its own. The free host (InfinityFree) adds one technical security cookie, __test, to block bots; it expires after 6 hours. Your language choice is saved only in your own browser. Personal details such as my phone number, address and grades are intentionally not published.",
   "title.404": "Page not found — Arsen Bekeshov",
   "desc.404": "The requested page does not exist.",
   "nf.title": "Page not found",
