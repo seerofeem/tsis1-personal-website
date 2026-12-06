@@ -121,5 +121,8 @@
   "nf.title": "Страница не найдена",
   "nf.text": "Такой страницы нет или она была перемещена.",
   "nf.home": "Вернуться на главную",
-  "contact.telegram": "Telegram"
+  "contact.telegram": "Telegram",
+  "contact.copy": "Копировать",
+  "contact.copied": "Email скопирован: arsbekeshov@gmail.com",
+  "contact.gmail": "Написать в Gmail"
 }
