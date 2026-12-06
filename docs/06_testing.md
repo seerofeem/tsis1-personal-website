@@ -47,6 +47,7 @@
 | TC-34 v1.4 on live site | Deployed / performance | Open Projects, Education, About and Home on https://arsenbekeshov.freedev.app; observe long tasks for 2.5 s | `style.css?v=7`; letters animate (1,299 spans on Projects); no long tasks on Education, About, Home | **Pass** | Live DOM test; only one 85 ms task on the very first (uncached) load after upload |
 | TC-35 Reduced motion keeps gentle fades | Accessibility | `--force-prefers-reduced-motion` on about.html | Sections get the opacity-only reveal; no canvas, no tilt, wave or decoding | **Pass** | Headless DOM: 5 `reveal` elements, no `<canvas>` |
 | TC-36 Contact logos | Navigation / accessibility | Header on all pages at 375 / 768 / 1920 px; Contact page | GitHub, LinkedIn, Telegram and Email logos at the top right after the languages; each link has a translated accessible name (e.g. "GitHub (жаңа бетте ашылады)"); fits in two rows on 375 px | **Pass** | `docs/evidence/v6_header_mobile_kk.png`, `v6_contact_kk.jpg`; DOM test of link names |
+| TC-37 v1.5 on live site | Deployed | Open https://arsenbekeshov.freedev.app/education.html | `style.css?v=9`; 4 logo links (GitHub, LinkedIn, t.me/seerofeem, mailto) with icons; sections revealed; no console errors | **Pass** | `docs/evidence/v6_deployed_education_logos.jpg` |
 | TC-19 Manual user test | Usability | Another person uses the site on their phone (task: "find Arsen's university and switch to Kazakh") | Task completed without help | _pending (author + one other person)_ | |
 
 ## 6.3 Requirements traceability
