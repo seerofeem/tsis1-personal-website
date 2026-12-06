@@ -6,7 +6,7 @@ Repository:            https://github.com/seerofeem/tsis1-personal-website
 Final release:         tag v1.9 (iteration 4: display font, interactive background, text effects,
                        character reveal, layout-shift fix, performance fix, contact logos,
                        header fix for Russian/Kazakh)
-Final commit ID:       e31822774bc00ea0d508b6ca99b453f15c8e6d4b
+Final commit ID:       d070b4a5c537ce4f4c765211483208afd84f50fc
 Launch date:           06.12.2026
 Vibe-coding platform:  Claude Code (Anthropic), model Claude Opus 5.5
 
