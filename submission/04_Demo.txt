@@ -3,9 +3,9 @@ Software Engineering - TSIS #01 - Bekeshov Arsen
 
 Public HTTPS URL:      https://arsenbekeshov.freedev.app
 Repository:            https://github.com/seerofeem/tsis1-personal-website
-Final release:         tag v1.3 (iteration 4: display font, interactive background, text effects,
-                       character reveal, layout-shift fix)
-Final commit ID:       b168d3f8d87b0a06fccb70d1526f2e204595a898
+Final release:         tag v1.4 (iteration 4: display font, interactive background, text effects,
+                       character reveal, layout-shift fix, performance fix)
+Final commit ID:       97a36f3aa66814f7937a212054ab8ea9ade85efe
 Launch date:           06.12.2026
 Vibe-coding platform:  Claude Code (Anthropic), model Claude Opus 5.5
 
