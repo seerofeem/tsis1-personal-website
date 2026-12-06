@@ -44,7 +44,7 @@
         if (!entry.isIntersecting) return;
         entry.target.classList.add('is-visible');
         observer.unobserve(entry.target);
-        charReveal(entry.target);
+        queueCharReveal(entry.target);
         entry.target.querySelectorAll(SCRAMBLE_SELECTOR).forEach(scramble);
         if (entry.target.matches(SCRAMBLE_SELECTOR)) scramble(entry.target);
       });
@@ -117,7 +117,9 @@
   var CHAR_SKIP = '.hero-name, .typing, [aria-hidden="true"], svg, .visually-hidden, .chars';
   var CHAR_TOTAL_MS = 800;   // a whole block finishes appearing within ~0.8 s
   var CHAR_STEP_MAX = 22;    // at most 22 ms between two letters
-  var CHAR_ANIM_MS = 520;    // duration of one letter's animation (see CSS)
+  var CHAR_ANIM_MS = 450;    // duration of one letter's animation (see CSS)
+  var CHAR_DELAY_STEP = 20;  // ms between the shared delay classes .d0 … .d39
+  var CHAR_DELAY_CLASSES = 40;
 
   function charReveal(container) {
     if (reduceMotion) return;
@@ -138,28 +140,26 @@
     var step = Math.min(CHAR_STEP_MAX, CHAR_TOTAL_MS / total);
     var index = 0;
 
+    // Letters get one of 40 shared delay classes (d0 … d39, 20 ms apart) instead
+    // of an inline style each: identical class lists let the browser share
+    // computed styles, which keeps the restyle of ~800 spans cheap (D-09).
+    // No extra word wrappers are needed: inline spans never add line breaks.
     nodes.forEach(function (node) {
       var wrap = document.createElement('span');
       wrap.className = 'chars';
-      node.nodeValue.split(/(\s+)/).forEach(function (part) {
-        if (!part) return;
-        if (/^\s+$/.test(part)) {
-          wrap.appendChild(document.createTextNode(part));
-          index += part.length;
-          return;
-        }
-        var word = document.createElement('span');
-        word.className = 'w';
-        Array.from(part).forEach(function (ch) {
+      var frag = document.createDocumentFragment();
+      Array.from(node.nodeValue).forEach(function (ch) {
+        if (/\s/.test(ch)) {
+          frag.appendChild(document.createTextNode(ch));
+        } else {
           var c = document.createElement('span');
-          c.className = 'c';
+          c.className = 'c d' + Math.min(CHAR_DELAY_CLASSES - 1, Math.round(index * step / CHAR_DELAY_STEP));
           c.textContent = ch;
-          c.style.setProperty('--d', (index * step).toFixed(0) + 'ms');
-          word.appendChild(c);
-          index += 1;
-        });
-        wrap.appendChild(word);
+          frag.appendChild(c);
+        }
+        index += 1;
       });
+      wrap.appendChild(frag);
       node.parentNode.replaceChild(wrap, node);
     });
 
@@ -171,6 +171,31 @@
         if (wrap.isConnected) wrap.replaceWith(document.createTextNode(wrap.textContent));
       });
     }, index * step + CHAR_ANIM_MS + 60);
+  }
+
+  // Splitting text into letters is DOM-heavy. Blocks are processed one per
+  // frame, starting after the first paint, so opening a page never blocks the
+  // main thread for a long task (D-09: one 70-108 ms task before this).
+  var charQueue = [];
+  var charDraining = false;
+
+  function queueCharReveal(el) {
+    if (reduceMotion || charQueue.indexOf(el) !== -1) return;
+    charQueue.push(el);
+    if (!charDraining) {
+      charDraining = true;
+      // Wait for the next frame to be painted first, so the page's own first
+      // render is never combined with the letter work in one long task.
+      requestAnimationFrame(function () { setTimeout(drainCharQueue, 0); });
+    }
+  }
+
+  // One block per frame: the cost is mostly the browser restyling the new
+  // spans after the script, which a JS time budget cannot see.
+  function drainCharQueue() {
+    if (charQueue.length) charReveal(charQueue.shift());
+    if (charQueue.length) requestAnimationFrame(function () { setTimeout(drainCharQueue, 0); });
+    else charDraining = false;
   }
 
   /* ================= Typing hero line ================= */
@@ -437,7 +462,7 @@
     var lang = e.detail && e.detail.lang;
     if (lang && lang !== shownLang) {
       shownLang = lang;
-      document.querySelectorAll('.reveal.is-visible').forEach(charReveal);
+      document.querySelectorAll('.reveal.is-visible').forEach(queueCharReveal);
     }
     runTyping();
     if (nameEl) {

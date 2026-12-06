@@ -628,11 +628,48 @@ main h1.hero-name {
    areas. The first version animated opacity + blur + transform on hundreds of
    inline-blocks, which made the browser create one GPU layer per letter and
    caused the lag when opening a page (defect D-09). */
-.chars .w { white-space: nowrap; }
-.chars .c {
-  animation: char-in 0.45s ease-out backwards;
-  animation-delay: var(--d, 0ms);
-}
+.chars .c { animation: char-in 0.45s ease-out backwards; }
+/* Shared delay classes (20 ms steps) set by js/effects.js */
+.chars .d0 { animation-delay: 0ms; }
+.chars .d1 { animation-delay: 20ms; }
+.chars .d2 { animation-delay: 40ms; }
+.chars .d3 { animation-delay: 60ms; }
+.chars .d4 { animation-delay: 80ms; }
+.chars .d5 { animation-delay: 100ms; }
+.chars .d6 { animation-delay: 120ms; }
+.chars .d7 { animation-delay: 140ms; }
+.chars .d8 { animation-delay: 160ms; }
+.chars .d9 { animation-delay: 180ms; }
+.chars .d10 { animation-delay: 200ms; }
+.chars .d11 { animation-delay: 220ms; }
+.chars .d12 { animation-delay: 240ms; }
+.chars .d13 { animation-delay: 260ms; }
+.chars .d14 { animation-delay: 280ms; }
+.chars .d15 { animation-delay: 300ms; }
+.chars .d16 { animation-delay: 320ms; }
+.chars .d17 { animation-delay: 340ms; }
+.chars .d18 { animation-delay: 360ms; }
+.chars .d19 { animation-delay: 380ms; }
+.chars .d20 { animation-delay: 400ms; }
+.chars .d21 { animation-delay: 420ms; }
+.chars .d22 { animation-delay: 440ms; }
+.chars .d23 { animation-delay: 460ms; }
+.chars .d24 { animation-delay: 480ms; }
+.chars .d25 { animation-delay: 500ms; }
+.chars .d26 { animation-delay: 520ms; }
+.chars .d27 { animation-delay: 540ms; }
+.chars .d28 { animation-delay: 560ms; }
+.chars .d29 { animation-delay: 580ms; }
+.chars .d30 { animation-delay: 600ms; }
+.chars .d31 { animation-delay: 620ms; }
+.chars .d32 { animation-delay: 640ms; }
+.chars .d33 { animation-delay: 660ms; }
+.chars .d34 { animation-delay: 680ms; }
+.chars .d35 { animation-delay: 700ms; }
+.chars .d36 { animation-delay: 720ms; }
+.chars .d37 { animation-delay: 740ms; }
+.chars .d38 { animation-delay: 760ms; }
+.chars .d39 { animation-delay: 780ms; }
 @keyframes char-in { from { color: transparent; text-shadow: 0 0 10px var(--glow); } }
 
 /* ---------- Magnetic buttons and links (--mgx / --mgy from js/effects.js) ---------- */

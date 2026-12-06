@@ -262,6 +262,12 @@ During the work it reported:
 
 > A large improvement: slow frames dropped from 16 to 2, the long JS tasks are gone entirely, and the 95th-percentile frame went from 78 ms to about 30 ms. The one remaining slow frame is the page's first paint.
 
+> The bisection points clearly to the letter splitting (`off=chars` → no long tasks). The JS itself is sliced now; the cost is the browser restyling about 800 new spans, each with its own inline style, so no two can share a computed style. Fix: quantize the delays into about 40 shared CSS classes and drop the extra word wrappers.
+
+> These numbers are noisy: the screenshot I take right after loading (to bring the tab forward) creates long tasks of its own. Remeasuring without screenshots, 3 runs per variant.
+
+> Final numbers on Education: 0 frames over 50 ms (was 16), 95th percentile 22 ms (was 78), no long tasks (was 3).
+
 **My evaluation:** This was proper debugging: measure, find the causes, fix, measure again. The agent first ruled out the network with real timing data. When its first two measurement methods were unreliable (a throttled background tab, and headless Chrome not running frames), it said so instead of reporting fake numbers, and built a harness that works. The fixes kept the design I chose but changed how each effect is drawn. The before/after numbers are in TC-33. It also wrote performance rules into AGENTS.md so future changes don't bring the lag back.
 
 ---
