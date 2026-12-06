@@ -3,9 +3,9 @@ Software Engineering - TSIS #01 - Bekeshov Arsen
 
 Public HTTPS URL:      https://arsenbekeshov.freedev.app
 Repository:            https://github.com/seerofeem/tsis1-personal-website
-Final release:         tag v1.4 (iteration 4: display font, interactive background, text effects,
-                       character reveal, layout-shift fix, performance fix)
-Final commit ID:       97a36f3aa66814f7937a212054ab8ea9ade85efe
+Final release:         tag v1.5 (iteration 4: display font, interactive background, text effects,
+                       character reveal, layout-shift fix, performance fix, contact logos)
+Final commit ID:       9e6fbf8b749f3edbaa114a4b63e364937fdf885e
 Launch date:           06.12.2026
 Vibe-coding platform:  Claude Code (Anthropic), model Claude Opus 5.5
 
@@ -31,3 +31,5 @@ Known limitations
    but there is no generator.
 7. The particle net and mouse effects use continuous animation on desktop (more CPU/battery);
    they are disabled under 'reduce motion' and reduced on touch devices.
+8. Visitors whose device asks for reduced motion (e.g. Windows 'Animation effects' off)
+   see only the gentle fades; particles, tilt, parallax, wave and decoding stay off for them.
