@@ -295,6 +295,11 @@ It asked about the friend's device (**Computer**), the reduced-motion policy (**
 
 **What happened:** The agent checked the live link (correct `mailto:`, clickable, not blocked). It then read the Windows setting and found that my computer opens mailto links in Outlook desktop, which is not set up. It added a copy-on-click note plus Copy and Gmail buttons (v1.7). I did not like how the buttons looked, so it restored the exact previous files from git (v1.8) and documented the mail-app dependency as a known limitation.
 
+Follow-up prompt (exact):
+> make a mailto button to send email cause its not working fix only one on top right and not in contacts section
+
+The agent changed only the top-right email icon (all 6 pages) to open Gmail's compose window in a new tab and kept `mailto:` in the Contact section (v1.9).
+
 **My evaluation:** Finding the real cause (my mail app, not the site) was useful. The added buttons solved the problem but did not fit my design, and the decision was mine. The agent reverted cleanly by restoring the earlier version from git, not by hand-editing, and kept the history in the defect log.
 
 ---

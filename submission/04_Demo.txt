@@ -3,7 +3,7 @@ Software Engineering - TSIS #01 - Bekeshov Arsen
 
 Public HTTPS URL:      https://arsenbekeshov.freedev.app
 Repository:            https://github.com/seerofeem/tsis1-personal-website
-Final release:         tag v1.8 (iteration 4: display font, interactive background, text effects,
+Final release:         tag v1.9 (iteration 4: display font, interactive background, text effects,
                        character reveal, layout-shift fix, performance fix, contact logos,
                        header fix for Russian/Kazakh)
 Final commit ID:       e31822774bc00ea0d508b6ca99b453f15c8e6d4b
@@ -34,5 +34,5 @@ Known limitations
    they are disabled under 'reduce motion' and reduced on touch devices.
 8. Visitors whose device asks for reduced motion (e.g. Windows 'Animation effects' off)
    see only the gentle fades; particles, tilt, parallax, wave and decoding stay off for them.
-9. mailto: links depend on the visitor's mail app; if none is set up (e.g. Outlook not
-   configured on Windows), clicking the email link opens nothing.
+9. The email icon at the top right opens Gmail's compose window (needs a Google account).
+   The address on the Contact page is a mailto: link and depends on the visitor's mail app.
