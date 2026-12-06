@@ -3,10 +3,10 @@ Software Engineering - TSIS #01 - Bekeshov Arsen
 
 Public HTTPS URL:      https://arsenbekeshov.freedev.app
 Repository:            https://github.com/seerofeem/tsis1-personal-website
-Final release:         tag v1.6 (iteration 4: display font, interactive background, text effects,
+Final release:         tag v1.7 (iteration 4: display font, interactive background, text effects,
                        character reveal, layout-shift fix, performance fix, contact logos,
-                       header fix for Russian/Kazakh)
-Final commit ID:       b89087192f58545c1f14ac07bbf5dda890a1dde8
+                       header fix for Russian/Kazakh, email copy + Gmail fallback)
+Final commit ID:       892c80a8ee62b775db8e6c71f9fc9f7a57ebf34c
 Launch date:           06.12.2026
 Vibe-coding platform:  Claude Code (Anthropic), model Claude Opus 5.5
 
@@ -34,3 +34,5 @@ Known limitations
    they are disabled under 'reduce motion' and reduced on touch devices.
 8. Visitors whose device asks for reduced motion (e.g. Windows 'Animation effects' off)
    see only the gentle fades; particles, tilt, parallax, wave and decoding stay off for them.
+9. mailto: links depend on the visitor's mail app; if none is set up, nothing opens.
+   Clicking them also copies the address, and the Contact page offers Copy and Gmail.
