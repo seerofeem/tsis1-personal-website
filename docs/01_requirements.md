@@ -95,6 +95,7 @@
 | B-07 | Agentic code review and fixes | NFR-03, NFR-05, NFR-07 | Must | 2 |
 | B-08 | Deployment to InfinityFree + deployed tests | All | Must | 2 |
 | B-09 | Subtle animations (respecting reduced motion) | UX | Could | 2 |
+| B-12 | Interactive layer: display font Unbounded for the name and headings, mouse-following colour spotlight, blob parallax, particle net, card spotlight, letter wave, scramble headings, magnetic buttons, scroll progress | UX, NFR-03, NFR-06 | Should (requested by author) | 4 |
 | B-11 | Visual redesign: blue → purple → red gradient palette, animated background, scroll reveal, typing hero line, card tilt and gradient hover | UX, NFR-03, NFR-06 | Should (requested by author after launch) | 3 |
 | B-10 | Additional language (e.g. Turkish) | — | Won't (this release) | — |
 
@@ -103,6 +104,7 @@
 |---|---|---|
 | 1 — Prototype | Working English site with switcher skeleton, run locally | B-01, B-02, B-03 |
 | 2 — Release | Full trilingual content, accessibility, review fixes, deployment | B-04 – B-09 |
+| 4 — Interactive layer | Mouse- and text-driven effects plus a display font, still CSP-safe and off under reduced motion | B-12 |
 | 3 — Visual refresh | New colour palette and animations without breaking contrast, CSP or reduced-motion support | B-11 |
 
 | Checkpoint | Date | Feedback received | What changed |

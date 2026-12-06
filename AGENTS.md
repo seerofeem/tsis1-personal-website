@@ -4,7 +4,7 @@
 Static, trilingual (kk / ru / en) personal website of Arsen Bekeshov for the KBTU TSIS #01 assignment. Requirements: `docs/01_requirements.md` (FR-01..FR-10, NFR-01..NFR-08, AC-01..AC-10). Design: `docs/03_design.md`.
 
 ## Hard constraints
-- Plain HTML/CSS/JS only. No frameworks, build steps, package managers, CDNs, web fonts or analytics. The host is InfinityFree (static + PHP, no Node).
+- Plain HTML/CSS/JS only. No frameworks, build steps, package managers, CDNs or analytics. The only web font is the self-hosted Unbounded (OFL) in `site/fonts/`. The host is InfinityFree (static + PHP, no Node).
 - No inline `<script>` or `style="..."` attributes: the Content-Security-Policy in `site/.htaccess` is `default-src 'self'`.
 - Never publish: phone number, birth date, home address, GPA/grades, ID numbers, document scans, client names. See `docs/02_content_privacy.md`.
 - Never invent facts, numbers or achievements. Only use facts that are already in the dictionaries or that the author confirms.

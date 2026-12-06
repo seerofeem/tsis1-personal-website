@@ -26,6 +26,8 @@
   --text-grad: linear-gradient(120deg, #1d4ed8, #7c3aed 50%, #dc2626);
   --blob-opacity: 0.16;
   --glow: rgb(124 58 237 / 0.25);
+  --spot: rgb(124 58 237 / 0.13);
+  --spot-card: rgb(124 58 237 / 0.10);
 
   --radius: 12px;
   --space: 1rem;
@@ -48,7 +50,32 @@
     --text-grad: linear-gradient(120deg, #60a5fa, #a78bfa 50%, #f87171);
     --blob-opacity: 0.32;
     --glow: rgb(167 139 250 / 0.28);
+    --spot: rgb(139 92 246 / 0.24);
+    --spot-card: rgb(167 139 250 / 0.14);
   }
+}
+
+/* ---------- Display font: Unbounded (SIL OFL 1.1, self-hosted, fonts/OFL-Unbounded.txt) ---------- */
+@font-face {
+  font-family: "Unbounded";
+  src: url("../fonts/unbounded-latin.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Unbounded";
+  src: url("../fonts/unbounded-cyrillic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Unbounded";
+  src: url("../fonts/unbounded-cyrillic-ext.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+  unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -56,6 +83,30 @@
 html {
   -webkit-text-size-adjust: 100%;
   background: var(--bg);
+  --display: "Unbounded", var(--font);
+}
+
+/* ---------- Mouse-following colour spotlight ---------- */
+/* --mx / --my are set by js/effects.js; the hue swings between blue and red. */
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 18%), var(--spot), transparent 70%);
+  animation: spot-hue 12s ease-in-out infinite alternate;
+}
+@keyframes spot-hue { from { filter: hue-rotate(-50deg); } to { filter: hue-rotate(90deg); } }
+
+/* Particle net canvas (created by js/effects.js) */
+.bg-particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
 }
 
 /* Hide content until a non-English dictionary is applied (max 1s, see i18n.js). */
@@ -94,6 +145,13 @@ body::before { background: var(--blue);   top: -14vmax; left: -10vmax; animation
 body::after  { background: var(--red);    bottom: -16vmax; right: -12vmax; animation: drift-b 30s ease-in-out infinite alternate; }
 html::after  { background: var(--purple); top: 35%; left: 45%; width: 30vmax; height: 30vmax; animation: drift-c 34s ease-in-out infinite alternate; }
 
+/* Parallax: each blob leans toward the cursor at its own strength
+   (--px / --py go from -0.5 to 0.5; `translate` stacks with the drift animation). */
+body::before, body::after, html::after { transition: translate 1.4s var(--ease); }
+body::before { translate: calc(var(--px, 0) * 90px)  calc(var(--py, 0) * 90px); }
+body::after  { translate: calc(var(--px, 0) * -120px) calc(var(--py, 0) * -120px); }
+html::after  { translate: calc(var(--px, 0) * 160px) calc(var(--py, 0) * 160px); }
+
 @keyframes drift-a { to { transform: translate(18vw, 22vh) scale(1.15); } }
 @keyframes drift-b { to { transform: translate(-20vw, -18vh) scale(1.1); } }
 @keyframes drift-c { from { transform: translate(-50%, -50%) scale(0.9); } to { transform: translate(-30%, -70%) scale(1.2); } }
@@ -110,8 +168,9 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5em; }
-h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); letter-spacing: -0.015em; }
-h2 { font-size: 1.35rem; }
+h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.7rem, 4.6vw, 2.5rem); }
+h2 { font-size: clamp(1.1rem, 2.6vw, 1.3rem); }
 h3 { font-size: 1.1rem; }
 p  { margin: 0 0 1em; }
 
@@ -163,15 +222,18 @@ main h1,
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
-/* Thin animated gradient line under the header */
+/* Gradient line under the header doubles as a scroll progress bar
+   (--scroll 0…1 set by js/effects.js; full width without JS). */
 .site-header::after {
   content: "";
   position: absolute; left: 0; right: 0; bottom: -1px;
-  height: 2px;
+  height: 3px;
   background: var(--grad);
   background-size: 200% 100%;
   animation: gradient-shift 9s ease-in-out infinite alternate;
-  opacity: 0.85;
+  transform: scaleX(var(--scroll, 1));
+  transform-origin: left;
+  transition: transform 0.15s linear;
 }
 
 .header-inner {
@@ -184,8 +246,9 @@ main h1,
 }
 
 .brand {
+  font-family: var(--display);
   font-weight: 800;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   text-decoration: none;
   margin-right: auto;
 }
@@ -319,12 +382,67 @@ main:focus { outline: none; }
   .photo-ring { width: 248px; }
 }
 
+/* Big animated name on the home page.
+   The real text (.name-src) stays in the DOM for screen readers; js/effects.js
+   builds letter spans in .name-fx and sets the `fx` class on <html>. If the
+   effects script does not run, the plain gradient name is shown instead. */
+.hello {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+main h1.hero-name {
+  font-weight: 800;
+  font-size: clamp(2.1rem, 6.2vw, 3.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.6rem;
+}
+.hero-name .name-fx { display: none; }
+.fx main h1.hero-name {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--text);
+  animation: none;
+}
+.fx .hero-name .name-fx { display: inline; }
+.fx .hero-name .name-src {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.hero-name .word { display: inline-block; white-space: nowrap; }
+/* Each letter paints its own slice of one wide gradient (--nw, --x); --gx
+   slides the gradient with the cursor. */
+.hero-name .ch {
+  display: inline-block;
+  background: var(--text-grad);
+  background-size: var(--nw, 200%) 100%;
+  background-position: calc(var(--gx, 0px) - var(--x, 0px)) 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  cursor: default;
+  transition: transform 0.35s var(--ease), background-position 1.1s var(--ease);
+  animation: letter-in 0.8s var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+.hero-name .ch:hover { transform: translateY(-0.12em) rotate(-4deg) scale(1.12); }
+.hero-name.wave .ch {
+  animation: letter-wave 0.9s var(--ease);
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+@keyframes letter-in { from { opacity: 0; transform: translateY(0.7em) rotate(10deg) scale(0.8); } }
+@keyframes letter-wave { 40% { transform: translateY(-0.2em); } }
+
 /* Typing effect: the full sentence stays in the DOM for screen readers and
-   search engines; the visible copy is typed by js/effects.js. Without JS the
+   search engines; the visible copy is typed by js/effects.js. Without it the
    source text is shown and the typed copy is hidden. */
 .typing .typed { display: none; }
-.js .typing .typed { display: inline; }
-.js .typing .typing-src {
+.fx .typing .typed { display: inline; }
+.fx .typing .typing-src {
   position: absolute; width: 1px; height: 1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
@@ -421,6 +539,18 @@ main:focus { outline: none; }
   transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px);
 }
 .card:hover::before { opacity: 1; }
+/* Soft glow inside the card that follows the cursor (--cx / --cy). */
+.card::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--cx, 50%) var(--cy, 50%), var(--spot-card), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.card:hover::after { opacity: 1; }
+.card > * { position: relative; z-index: 1; }
 .card p:last-child, .card ul:last-child { margin-bottom: 0; }
 
 .tech { font-size: 0.92rem; color: var(--muted); }
@@ -480,10 +610,16 @@ main:focus { outline: none; }
   transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s, 0s, 0s;
 }
 
+/* ---------- Magnetic buttons and links (--mgx / --mgy from js/effects.js) ---------- */
+.more a { display: inline-block; }
+.magnetic { translate: var(--mgx, 0px) var(--mgy, 0px); }
+.btn.magnetic { transition: transform 0.25s var(--ease), box-shadow 0.25s ease, background-position 0.5s ease, translate 0.3s var(--ease); }
+.site-nav a.magnetic, .more a.magnetic { transition: color 0.2s ease, translate 0.3s var(--ease); }
+
 /* Printing never scrolls, so nothing may stay hidden by the reveal effect. */
 @media print {
   .reveal { opacity: 1 !important; translate: none !important; }
-  body::before, body::after, html::after { display: none; }
+  body::before, body::after, html::before, html::after, .bg-particles { display: none; }
 }
 
 /* ---------- Reduced motion: no movement at all ---------- */
@@ -494,4 +630,5 @@ main:focus { outline: none; }
   }
   .reveal { opacity: 1; translate: none; }
   .card, .card:hover { transform: none; }
+  .magnetic, body::before, body::after, html::after { translate: none; }
 }

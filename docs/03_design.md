@@ -92,6 +92,7 @@ Render them on https://mermaid.live or directly in GitHub, which renders Mermaid
 |---|---|---|
 | System font stack (`system-ui, -apple-system, Segoe UI, Roboto, …`) | `style.css` | Fonts belong to OS vendors; nothing redistributed |
 | Mermaid syntax for diagrams | `docs/diagrams` | Mermaid is MIT; only the syntax is used |
+| Font **Unbounded** (The Unbounded Project Authors), variable woff2 subsets latin / cyrillic / cyrillic-ext, downloaded from the Fontsource CDN | `site/fonts/`, used for the name and headings | SIL Open Font License 1.1, licence file `site/fonts/OFL-Unbounded.txt` |
 | No third-party JS/CSS libraries | — | — |
 | Code written by the author with Claude Code (Anthropic) | `site/` | Released by the author under MIT |
 
@@ -101,3 +102,8 @@ Render them on https://mermaid.live or directly in GitHub, which renders Mermaid
 - *Cons:* reveal depends on `IntersectionObserver`. Content below the fold stays hidden until it is scrolled into view, so print styles force it visible. Some headless tools capture it before it appears.
 
 **Colour palette (iteration 3).** Gradient fill: `#1d4ed8` blue → `#7c3aed` purple → `#dc2626` red. White button text on each stop: 6.7 / 5.7 / 4.8 : 1. Gradient text uses darker stops on the light theme and lighter stops (`#60a5fa`, `#a78bfa`, `#f87171`) on the dark theme, each ≥ 4.5 : 1 on its background. Body text never sits on the gradient.
+
+**DD-05: Interactive effects in plain JS + a self-hosted display font (iteration 4).**
+- *Chosen:* one `requestAnimationFrame`-throttled `pointermove` listener writes the CSS variables `--mx/--my/--px/--py`. CSS uses them for the colour spotlight (`html::before`) and the blob parallax (the `translate` property, which stacks with the drift animation). The particle net is a single `<canvas>` created by JS (24–90 points, O(n²) links, mouse repulsion), and it pauses automatically in hidden tabs. The name is split into letter spans that each paint a slice of one shared gradient, so the colours stay continuous while letters move. Headings decode from random glyphs, with the real text kept in `aria-label` meanwhile. The font Unbounded is self-hosted (3 subsets, 84 KB total, `font-display: swap`), and its Kazakh glyph coverage was checked visually.
+- *Pros:* still no libraries and no CDN, so the CSP `default-src 'self'` is unchanged. Every effect stops under *reduce motion*, mouse effects only run with a fine pointer (no battery cost on phones from the spotlight or magnets), and the particle count drops to 40 on touch devices.
+- *Cons:* about 6 KB more JS and continuous canvas work on desktop. The scramble briefly shows random glyphs to sighted users (by design). Headless screenshot tools can freeze mid-animation.

@@ -22,6 +22,7 @@
 | E6 | Review | Agentic review against requirements, security, a11y, maintainability | 14 findings | Some suggestions were wrong for this host | 9 accepted, 1 corrected, 3 rejected, 1 deferred | Each finding checked by code reading / browser test |
 | E7 | Refactoring | Apply accepted review findings | Fixes in JS, CSS, .htaccess, check script | Fix for R-1 had to keep shared links working | Stored + stripped `?lang=` | DOM tests `afterSharedLink`, `afterRace` |
 | E8 | Redesign (after launch) | Red/blue/purple style and more animations, "grill me" | Palette, animated background, scroll reveal, typing line, hover tilt | Reveal cancelled the hover tilt; typing restarted once; reveal looked broken in headless screenshots | Moved reveal to `translate`; skip duplicate typing; verified in real Chrome | TC-20 – TC-23 |
+| E9 | Interactive layer | Mouse-reactive background, text effects, beautiful font for the name | Unbounded font (self-hosted, OFL), spotlight, parallax, particle net, letter wave, scramble, magnetic buttons | Font coverage for Kazakh unknown; scramble on all card titles too noisy | Checked glyphs visually; limited scramble to section headings | TC-25 – TC-28 |
 
 ---
 
@@ -205,6 +206,29 @@ During testing it reported:
 > Reduced motion works: no reveal classes are added and the full line shows at once.
 
 **My evaluation:** The agent turned a vague style wish into four concrete decisions and kept the earlier requirements (contrast, CSP, reduced motion) instead of trading them for effects. It chose button colours by measured contrast, not by look. It also caught two of its own regressions before release. It did not "fix" the headless-only reveal problem by removing the animation; it confirmed in a real browser that the behaviour was correct. Some screenshot tools still capture content below the fold before it appears, which is noted as a limitation.
+
+---
+
+## E9 — Interactive background, text effects and display font
+**Prompt (exact):**
+> more style for the background like when i move mouse there is a movement of colors and play with text make it more actions generally palitre is good stylish the Арсен Бекешов with beatiful font on homepage
+
+**Response (exact):** the agent asked four questions:
+1. *Which font style for the big "Арсен Бекешов" name on the homepage? The font must contain Cyrillic and Latin. It will be self-hosted, because the CSP blocks Google Fonts.* Unbounded (Recommended) · Playfair Display · Comfortaa · Russo One. **I chose: Unbounded.**
+2. *What should the background do when you move the mouse?* Color spotlight follows cursor · Blobs drift toward mouse · Interactive particle net · Card spotlight. **I chose all four.**
+3. *Which text effects ("play with text")?* Name letter wave · Scramble/decode headings · Gradient follows cursor · Magnetic buttons + nav. **I chose all four.**
+4. *Downloading the font: is it OK to download one font file (about 30–60 KB, .woff2, from the official Google Fonts / Fontsource OFL source) into site/fonts/, and include its OFL licence in the repo?* **I chose: Yes, download it.**
+
+During the work it reported:
+> The `cyrillic-ext` file is only 1.8 KB, which is suspicious. Checking whether it really contains the Kazakh letters.
+
+> The font covers all Kazakh letters (ә ғ қ ң ө ұ ү һ і) in the same style. So Unbounded goes on the name, the brand and all page headings.
+
+> Scramble, aria-label, quick language switching and the name rebuild all behave correctly.
+
+> The scramble also runs on every card title (Education, Projects), so 6 to 8 headings decode at once, which is too noisy. I'm limiting it to page and section headings.
+
+**My evaluation:** The agent asked before downloading third-party files and kept the licence with the font. It did not trust the font file blindly: when a subset looked too small, it rendered the Kazakh letters to prove coverage before using the font on headings. Accessibility was kept: the animated name and decoding headings expose the real text to screen readers, and all effects stop under *reduce motion*. It also judged the visual result itself and toned down an effect I had asked for (scrambling every card title) because it was too noisy. I agree with that.
 
 ---
 

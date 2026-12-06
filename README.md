@@ -15,6 +15,7 @@ site/                 Deployable website (upload the contents of this folder to 
   js/effects.js       Scroll reveal, typing hero line, card tilt (progressive enhancement)
   i18n/{en,ru,kk}.json  All visible text, one dictionary per language
   img/                Own photo (EXIF stripped) and favicon
+  fonts/              Unbounded display font (woff2 subsets) + its OFL licence
   .htaccess           HTTPS redirect, 404 page, UTF-8, security headers, caching
 docs/                 Engineering evidence: requirements, privacy, design, UML, tests, review, report
   diagrams/*.mmd      Editable Mermaid sources (use-case, sequence, component)
@@ -50,5 +51,5 @@ python -m http.server 8001                 # http://localhost:8001/tools/viewpor
 3. Run `python tools/check_i18n.py`.
 
 ## Reused components and licences
-No third-party libraries, fonts or images are used. Fonts come from the visitor's system. Diagrams use Mermaid syntax (the Mermaid project is MIT-licensed; none of its code is included).
+No third-party libraries or images are used. One third-party font is self-hosted: **Unbounded** (SIL Open Font License 1.1, see `site/fonts/OFL-Unbounded.txt`); body text uses the visitor's system font. Diagrams use Mermaid syntax (the Mermaid project is MIT-licensed; none of its code is included).
 Code: MIT licence (see `LICENSE`). Personal text and photo © 2026 Arsen Bekeshov, all rights reserved.

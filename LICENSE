@@ -24,3 +24,7 @@ SOFTWARE.
 Content exception: the personal texts in site/i18n/ and the photograph
 site/img/arsen.jpg are © 2026 Arsen Bekeshov, all rights reserved, and are NOT
 covered by the MIT licence above.
+
+Font exception: site/fonts/unbounded-*.woff2 are the Unbounded font by The
+Unbounded Project Authors, licensed under the SIL Open Font License 1.1
+(site/fonts/OFL-Unbounded.txt), NOT under the MIT licence above.
