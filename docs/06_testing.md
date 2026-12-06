@@ -33,6 +33,7 @@
 | TC-20 Iteration 3: animations work | Visual / regression | Load home and projects in Chrome; hover a card; scroll | Hero line types itself in the chosen language; cards tilt and show a gradient border; sections reveal on scroll | **Pass** | `docs/evidence/v3_home_kk_dark.jpg`; DOM test: `typed` = full sentence, 5/5 `.reveal.is-visible` at 768 px |
 | TC-21 Iteration 3: light theme contrast | Accessibility | Render with light colour scheme | Text readable, gradients use dark stops | **Pass** | `docs/evidence/v3_home_light_ru.png` |
 | TC-22 Iteration 3: reduced motion | Accessibility | Chrome `--force-prefers-reduced-motion` | No reveal classes, full hero text immediately, no animation | **Pass** | Headless DOM dump: no `reveal` class; `typed` holds the full sentence |
+| TC-24 Iteration 3 on live site | Deployed | Open https://arsenbekeshov.freedev.app after upload | New palette, typing line, photo ring, reveal; CSS loaded as `style.css?v=3` | **Pass** (after D-06 fix) | `docs/evidence/v3_deployed_home_en.jpg` |
 | TC-23 Iteration 3: responsive | Responsive | Harness 375 / 768 px, kk | No horizontal overflow | **Pass** | `docs/evidence/v3_responsive_kk.png` (scrollWidth 375 / 768) |
 | TC-19 Manual user test | Usability | Another person uses the site on their phone (task: "find Arsen's university and switch to Kazakh") | Task completed without help | _pending (author + one other person)_ | |
 
@@ -57,6 +58,7 @@
 | D-02 | Screenshot review (TC-07) | Mobile screenshot looked clipped at 390 px | Investigation showed the clipping came from headless Chrome's minimum window width, not the site; added `tools/viewport.html` harness to measure real overflow (none) | `tools/viewport.html` |
 | D-03 | Agentic review R-2, verified on host | The privacy statement said "no cookies", but InfinityFree's anti-bot page sets a `__test` cookie (6 h) | Privacy text and footer changed in all 3 languages to disclose the host cookie | `fix: disclose host security cookie in privacy statement` |
 | D-05 | Self-review of iteration 3 | The reveal effect used `transform`, which cancelled the card hover tilt; the typing line restarted once when the English dictionary loaded | Reveal moved to the separate `translate` property; typing skips a restart when the text is unchanged | `feat: gradient palette and animations (iteration 3)` |
+| D-06 | Deployed test of iteration 3 | After upload, a browser that had visited before used the cached old `style.css` with the new HTML: the hero line appeared twice and the old green colours showed | Asset URLs versioned (`style.css?v=3`, `i18n.js?v=3`, `effects.js?v=3`), as review finding R-6 had suggested; verified on the live site | `fix: version CSS/JS URLs to bust stale cache` |
 | D-04 | Agentic review R-1 | A shared `?lang=` link overrode the visitor's later choice on reload | Saved and removed from the URL | `fix: apply agentic review findings` |
 
 ## 6.5 Security and dependability review

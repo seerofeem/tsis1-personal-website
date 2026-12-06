@@ -17,6 +17,7 @@ Static, trilingual (kk / ru / en) personal website of Arsen Bekeshov for the KBT
 - CSS: custom properties in `:root`, mobile-first, one breakpoint at 720px, respect `prefers-reduced-motion`. Palette: `--blue #1d4ed8`, `--purple #7c3aed`, `--red #dc2626` (`--grad`). Never put body text on the gradient.
 - Animations are progressive enhancement: CSS first. `js/effects.js` may only add classes or CSS variables (`style.setProperty`), never inline `style=""` markup. Everything must look complete without JS and with reduced motion.
 - External links: `target="_blank" rel="noopener noreferrer"` plus a visually hidden "(opens in a new tab)" text.
+- When `css/style.css` or any `js/*.js` changes, bump the `?v=N` query on their URLs in all 6 pages (cache busting).
 - Commit messages: Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`).
 
 ## Commands
