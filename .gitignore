@@ -1,0 +1,13 @@
+# Assignment brief (teacher material, not redistributed)
+Lesson*.pdf
+
+# Local tooling
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Secrets must never be committed
+.env
+*.ftp
+ftp-credentials*
