@@ -1,0 +1,23 @@
+%% Use-case diagram (Mermaid flowchart notation; actors left, use cases in system boundary)
+flowchart LR
+    Visitor(["👤 Visitor<br/>(recruiter, teacher, peer)"])
+    Mobile(["📱 Mobile visitor"])
+    KB(["⌨️ Keyboard / screen-reader user"])
+    Owner(["🧑‍💻 Site owner"])
+
+    subgraph Site["Personal website (static, InfinityFree)"]
+        UC1(("UC-01 View introduction"))
+        UC2(("UC-02 Switch language<br/>kk / ru / en"))
+        UC3(("UC-03 View education<br/>and subjects"))
+        UC4(("UC-04 Browse projects<br/>and experience"))
+        UC5(("UC-05 Read about:<br/>hobbies, achievements, plans"))
+        UC6(("UC-06 Contact owner<br/>email / LinkedIn / GitHub"))
+        UC7(("UC-07 Navigate with<br/>keyboard / skip link"))
+        UC8(("UC-08 Publish new release<br/>via FTP / File Manager"))
+    end
+
+    Visitor --- UC1 & UC2 & UC3 & UC4 & UC5 & UC6
+    Mobile --- UC1 & UC2
+    KB --- UC7
+    Owner --- UC8
+    UC1 -. includes .-> UC2

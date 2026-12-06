@@ -1,0 +1,28 @@
+%% Component diagram of the static site
+flowchart TB
+    subgraph Client["Visitor's browser"]
+        subgraph Pages["HTML pages (semantic markup, data-i18n keys)"]
+            P1[index.html]
+            P2[education.html]
+            P3[projects.html]
+            P4[about.html]
+            P5[contact.html]
+            P6[404.html]
+        end
+        CSS["css/style.css<br/>layout, theme, responsive, animations"]
+        JS["js/i18n.js<br/>«component» LanguageSwitcher<br/>+ detectLanguage()<br/>+ loadDictionary(lang)<br/>+ applyTranslations(dict)<br/>+ setLanguage(lang)<br/>«component» MobileMenu"]
+        LS[("localStorage<br/>key: lang")]
+    end
+
+    subgraph Server["InfinityFree (Apache, HTTPS)"]
+        HT[".htaccess<br/>HTTPS redirect, 404, headers, charset"]
+        DICT[("i18n/en.json<br/>i18n/ru.json<br/>i18n/kk.json")]
+        IMG[("img/arsen.jpg")]
+    end
+
+    Pages -->|link rel=stylesheet| CSS
+    Pages -->|script defer| JS
+    JS -->|fetch| DICT
+    JS <-->|get/set| LS
+    Pages -->|img| IMG
+    HT -. serves .-> Pages

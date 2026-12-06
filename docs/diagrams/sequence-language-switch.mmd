@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser (HTML page)
+    participant J as i18n.js
+    participant LS as localStorage
+    participant S as InfinityFree server
+
+    V->>B: Open https://<subdomain>/education.html
+    B->>S: GET education.html, css, js
+    S-->>B: Files (English text inline as fallback)
+    B->>J: DOMContentLoaded
+    J->>J: lang = ?lang= param || LS || navigator.language || "en"
+    J->>LS: read "lang"
+    LS-->>J: "kk"
+    J->>S: GET i18n/kk.json
+    S-->>J: { "nav.home": "Басты бет", ... }
+    J->>B: Replace [data-i18n] text, set <html lang="kk">, <title>, meta description
+    J->>B: Mark ҚАЗ button aria-pressed="true", reveal page
+    V->>B: Click "РУС"
+    B->>J: setLanguage("ru")
+    J->>LS: write "lang" = "ru"
+    J->>S: GET i18n/ru.json
+    S-->>J: dictionary
+    J->>B: Re-render texts, update lang/title, focus stays on button
+    alt JSON fails to load
+        J->>B: Keep English fallback, log warning (graceful failure)
+    end
