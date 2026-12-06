@@ -1,0 +1,64 @@
+# T6. Testing, Security and Quality
+
+## 6.1 Test environment
+| Environment | Details |
+|---|---|
+| Local | `python -m http.server` serving `site/`, Windows 11, Google Chrome (desktop), Microsoft Edge (headless) |
+| Automated static checks | `python tools/check_i18n.py` (keys, translations, meta tags, alt text, link targets, CSP-unsafe markup, private-data patterns) |
+| Responsive harness | `tools/viewport.html`: fixed-width iframes 375 / 768 px plus `scrollWidth` overflow check; desktop 1280 px |
+| DOM tests | JavaScript run in the live page through Claude in Chrome (click language buttons, read `lang`, `title`, `localStorage`, ARIA states) |
+| Deployed | https://arsenbekeshov.freedev.app (InfinityFree) |
+
+## 6.2 Test cases and results
+| Test | Type | Steps | Expected | Result | Evidence |
+|---|---|---|---|---|---|
+| TC-01 Navigation links | Navigation | Run `check_i18n.py`; click every nav item on every page | All local links resolve; current page has `aria-current` | **Pass** | Script output "OK"; DOM test `navCurrent=index.html` |
+| TC-02 Switch to Kazakh | Language | Home → click ҚАЗ | Text, `<title>`, `<html lang="kk">` change; button `aria-pressed=true` | **Pass** | DOM test: `lang=kk`, h1 "Сәлем, мен Арсенмін" |
+| TC-03 Switch to Russian incl. metadata | Language | Click РУС | Title and meta description in Russian | **Pass** | DOM test: title/description in Russian |
+| TC-04 Language persists | Language | Choose РУС, open projects.html | Projects page opens in Russian | **Pass** | DOM test: `persist_lang=ru`, h1 "Проекты" |
+| TC-05 No untranslated text | Language | Compare every rendered `[data-i18n]` with the English dictionary | 0 English leftovers in RU/KK | **Pass** | DOM test: `T_ru_untranslated=[]` |
+| TC-06 Dictionary completeness | Language / maintainability | `check_i18n.py` | Same 122 keys in en/ru/kk, no empty values, no unused keys | **Pass** | Script output |
+| TC-07 Mobile 375 px | Responsive | Harness at 375 px, kk | No horizontal scroll; menu button visible | **Pass** | `docs/evidence/responsive_home_kk.png` (scrollWidth 375) |
+| TC-08 Tablet 768 px / desktop 1280 px | Responsive | Harness 768; Chrome 1280 | No overflow; 2-column cards; horizontal nav | **Pass** | `responsive_home_kk.png`, `local_home_en_1280.png`, `local_projects_ru_1280.png` |
+| TC-09 Mobile menu | Accessibility / forms | Click menu button, press Esc | `aria-expanded` true → false, menu opens/closes | **Pass** | DOM test `afterOpen.expanded=true`, `afterEsc.expanded=false` |
+| TC-10 Keyboard & alt text | Accessibility | Tab from page top; count images without alt | First focusable = skip link; 0 images without alt; visible focus ring | **Pass** | DOM test `T_first_tab=skip-link`, `imgs_without_alt=0` |
+| TC-11 External links safe | Security | Inspect `target=_blank` links | All have `rel="noopener noreferrer"` and hidden "opens in new tab" text | **Pass** | DOM test, `check_i18n.py` |
+| TC-12 Graceful failure | Error handling | Remove `kk.json`, open `?lang=kk` | Page stays usable in English, no blank page | **Pass** | Headless DOM dump: `<html lang="en">`, h1 "Hi, I'm Arsen" |
+| TC-13 Browser compatibility | Compatibility | Open About page in Edge (ru) and Chrome | Same layout and text | **Pass** | `docs/evidence/edge_about_ru_1280.png` |
+| TC-14 Privacy scan | Privacy | `check_i18n.py` regex scan for phone, birth date, GPA; photo EXIF stripped | None found | **Pass** | Script output; Pillow re-save showed empty EXIF |
+| TC-15 HTTPS on deployed site | Deployed / security | Open `http://` URL | Redirect to `https://`, valid certificate | _pending deploy_ | |
+| TC-16 Kazakh glyphs on deployed site | Deployed / i18n | Open `?lang=kk` on host | ә ғ қ ң ө ұ ү һ і render; `Content-Type: charset=UTF-8` | _pending deploy_ | |
+| TC-17 Custom 404 on host | Deployed / error handling | Open `/no-such-page` | Custom 404 page with styles and home link | _pending deploy_ | |
+| TC-18 All pages and assets on host | Deployed | Open each page in 3 languages, check photo/CSS/JS load | No missing assets, no console errors | _pending deploy_ | |
+| TC-19 Manual user test | Usability | Another person uses the site on their phone (task: "find Arsen's university and switch to Kazakh") | Task completed without help | _pending (author + one other person)_ | |
+
+## 6.3 Requirements traceability
+| Acceptance criterion | Requirement(s) | Test(s) | Result |
+|---|---|---|---|
+| AC-01 Overview visible on mobile | FR-01, NFR-01 | TC-07 | Pass |
+| AC-02 Language switch updates text, title, lang | FR-02, NFR-08 | TC-02, TC-03, TC-05, TC-06 | Pass |
+| AC-03 Language persists | FR-02 | TC-04 | Pass |
+| AC-04 Education history shown | FR-03 | TC-01, TC-18 | Pass (local) |
+| AC-05 Subjects with descriptions | FR-04 | TC-06, TC-18 | Pass (local) |
+| AC-06 Projects with tech, safe external links | FR-06, NFR-05 | TC-11 | Pass |
+| AC-07 No horizontal scroll, mobile menu | NFR-01, NFR-02 | TC-07, TC-08, TC-09 | Pass |
+| AC-08 Contact links and privacy statement | FR-08, NFR-04 | TC-01, TC-14 | Pass |
+| AC-09 Keyboard, skip link, alt text | NFR-03 | TC-10 | Pass |
+| AC-10 Custom 404 | FR-10 | TC-17 | _pending deploy_ |
+
+## 6.4 Defects found and corrected
+| ID | Found by | Defect | Correction | Commit |
+|---|---|---|---|---|
+| D-01 | Screenshot review (TC-08) | Top padding of `<main>` was ignored: the `.container` class shorthand `padding` overrode the `main` element rule, so the photo touched the header | Selector changed to `main.container` | included in first usable version |
+| D-02 | Screenshot review (TC-07) | Mobile screenshot looked clipped at 390 px | Investigation showed the clipping came from headless Chrome's minimum window width, not the site; added `tools/viewport.html` harness to measure real overflow (none) | `tools/viewport.html` |
+
+## 6.5 Security and dependability review
+| Area | Status |
+|---|---|
+| HTTPS | Forced by `.htaccess` rewrite. InfinityFree covers free subdomains with a system-wide certificate. |
+| Input validation | The site has no forms and no server-side code. The only input is the `?lang=` parameter, which is validated against a whitelist (`kk`, `ru`, `en`). Text is inserted with `textContent`, never `innerHTML`, so dictionary content cannot inject markup. |
+| Secret handling | No secrets exist in the code. FTP/hosting passwords are never stored in the repository (`.gitignore` blocks `.env` and FTP credential files). The hosting password was generated by InfinityFree and is not recorded anywhere in the submission. |
+| Authentication | Not used (see DD-03). |
+| Security headers | CSP `default-src 'self'`, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` |
+| Graceful failure | If JS is off, all text shows in English and the nav is visible. If a dictionary fails to load, the page falls back to English (TC-12). |
+| Backup of sources | Full source in the GitHub repository https://github.com/seerofeem/tsis1-personal-website plus the local copy; release tagged `v1.0`. |
