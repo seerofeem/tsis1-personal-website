@@ -72,12 +72,14 @@ def diagrams_md():
 
 def screenshots_md():
     shots = [
-        ("deployed_home_kk_1280.jpg", "Live site, home page, Kazakh"),
-        ("deployed_education_ru_1280.jpg", "Live site, education page, Russian"),
-        ("deployed_projects_en_desktop.jpg", "Live site, projects page, English"),
-        ("deployed_404_ru.jpg", "Live site, custom 404 page"),
-        ("responsive_home_kk.png", "Responsive layout at 375 px and 768 px (local)"),
-        ("edge_about_ru_1280.png", "Microsoft Edge, About page, Russian (local)"),
+        ("v11_home_kk_1280.png", "v1.11 home page, Kazakh, 1280 px"),
+        ("v11_education_ru_1280.png", "v1.11 education page, Russian, 1280 px"),
+        ("v11_projects_en_1280.png", "v1.11 projects page, English, 1280 px"),
+        ("v11_contact_kk_768.png", "v1.11 contact page and privacy statement, Kazakh, 768 px"),
+        ("v11_404_ru_1280.png", "v1.11 custom 404 page, Russian"),
+        ("v11_edge_about_ru_1280.png", "v1.11 About page in Microsoft Edge, Russian"),
+        ("v7_header_375_ru.png", "Mobile layout at 375 px (viewport harness), Russian"),
+        ("v9_projects_code_links_ru.jpg", "v1.11 projects page with code links, Russian (Chrome)"),
     ]
     parts = ["# T8 (appendix). Launch and test screenshots\n"]
     for name, caption in shots:

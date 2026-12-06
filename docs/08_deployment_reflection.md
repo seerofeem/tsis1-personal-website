@@ -21,11 +21,17 @@
 ## 8.3 Screenshots
 | File | Shows |
 |---|---|
-| `docs/evidence/deployed_home_kk_1280.jpg` | Home page in Kazakh on the live HTTPS site |
-| `docs/evidence/deployed_education_ru_1280.jpg` | Education page in Russian |
-| `docs/evidence/deployed_projects_en_desktop.jpg` | Projects page in English |
-| `docs/evidence/deployed_404_ru.jpg` | Custom 404 page for a missing URL |
-| `docs/evidence/responsive_home_kk.png` | 375 px and 768 px layouts (local, same files) |
+| `docs/evidence/v11_home_kk_1280.png` | Final release v1.11: home page in Kazakh |
+| `docs/evidence/v11_education_ru_1280.png` | v1.11 Education page in Russian |
+| `docs/evidence/v11_projects_en_1280.png` | v1.11 Projects page in English |
+| `docs/evidence/v11_contact_kk_768.png` | v1.11 Contact page and privacy statement at 768 px |
+| `docs/evidence/v11_404_ru_1280.png` | v1.11 custom 404 page |
+| `docs/evidence/v11_edge_about_ru_1280.png` | v1.11 About page in Microsoft Edge |
+| `docs/evidence/v7_header_375_ru.png` | 375 px mobile layout (viewport harness) |
+| `docs/evidence/v9_projects_code_links_ru.jpg` | v1.11 Projects page with code links (Chrome) |
+| `docs/evidence/deployed_*.jpg` | First launch v1.0 on the live site (kept as history) |
+
+The v1.11 screenshots were taken with headless Chrome/Edge from the same `site/` files that are uploaded to the host. Headless browsers cannot pass InfinityFree's bot check (§8.4), so the earlier live-site shots (`deployed_*`) were taken in a normal browser.
 
 ## 8.4 Hosting limitations
 - **Anti-bot JavaScript challenge.** InfinityFree serves a small JavaScript page that sets a `__test` cookie (6 hours) before the real site loads. Visitors without JavaScript, and most crawlers, link previews and automated tools (`curl`, headless browsers), cannot reach the content. The cookie is disclosed in the privacy statement.
