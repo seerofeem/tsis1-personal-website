@@ -42,6 +42,7 @@
 | TC-29 Iteration 4 on live site | Deployed | Open https://arsenbekeshov.freedev.app?lang=ru after upload | `style.css?v=4`; font file 200 and loaded under CSP; name letters, particles and effects active; no console errors | **Pass** | `docs/evidence/v4_deployed_home_ru.jpg` |
 | TC-30 No layout shift between pages | Regression | Measure `.brand` left edge on home (no scrollbar) and about (scrollbar) at 1920 px | Same position | **Pass** (after D-08 fix) | Before: 468 px vs 460.5 px; after: 460.5 px on both |
 | TC-31 Character reveal on all text | Visual / i18n / accessibility | Open about.html; read DOM at 250 ms and 2.75 s; switch to ҚАЗ and repeat | Letters animate (808 letter spans), then plain text is restored; after switching, Kazakh text animates and is restored; scrambled headings and the name are excluded | **Pass** | DOM test: t1 808 spans, t2 0 spans + plain `<li>` text, t3 877 spans `lang=kk`, t4 0 spans + Kazakh text; 0 console errors |
+| TC-32 v1.3 on live site | Deployed | Home → About on https://arsenbekeshov.freedev.app | `style.css?v=5`, `scrollbar-gutter: stable`; brand at 460.5 px on both pages; 808 letter spans then plain text; no console errors | **Pass** | DOM test on the live site |
 | TC-19 Manual user test | Usability | Another person uses the site on their phone (task: "find Arsen's university and switch to Kazakh") | Task completed without help | _pending (author + one other person)_ | |
 
 ## 6.3 Requirements traceability
