@@ -120,5 +120,6 @@
   "desc.404": "The requested page does not exist.",
   "nf.title": "Page not found",
   "nf.text": "This page does not exist or has been moved.",
-  "nf.home": "Back to the home page"
+  "nf.home": "Back to the home page",
+  "contact.telegram": "Telegram"
 }

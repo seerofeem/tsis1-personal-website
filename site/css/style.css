@@ -352,6 +352,59 @@ html:not(.js) .site-nav,
   .site-nav a[aria-current="page"]::after { transform: scaleX(1); }
 }
 
+/* ---------- Contact logos in the top bar (right side) ---------- */
+.social {
+  display: flex;
+  gap: 0.15rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--muted);
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.25s var(--ease);
+}
+.social a:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--purple) 10%, transparent); }
+.social-github:hover   { color: var(--text); }
+.social-linkedin:hover { color: #0a66c2; }
+.social-telegram:hover { color: #229ed9; }
+.social-email:hover    { color: var(--red); }
+@media (prefers-color-scheme: dark) {
+  .social-linkedin:hover { color: #4a9eff; }
+  .social-telegram:hover { color: #4fc3f7; }
+  .social-email:hover    { color: #f87171; }
+}
+/* Phones: languages and logos share the second header row. */
+@media (max-width: 719px) {
+  .social { margin-left: auto; gap: 0; }
+  .social a { width: 36px; height: 36px; } /* fits next to the languages at 320–375 px */
+}
+
+/* Contact page: logo before each entry */
+.contact-list li {
+  grid-template-columns: 44px 1fr;
+  column-gap: 0.9rem;
+  align-items: center;
+}
+.contact-list .contact-icon {
+  grid-row: span 2;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  color: #fff;
+  background: var(--grad);
+}
+.contact-list .contact-icon svg { width: 22px; height: 22px; }
+.contact-github   .contact-icon { background: #24292f; }
+.contact-linkedin .contact-icon { background: #0a66c2; }
+.contact-telegram .contact-icon { background: #229ed9; }
+
 /* ---------- Main ---------- */
 main.container { flex: 1; padding-top: 2.5rem; padding-bottom: 3rem; }
 main:focus { outline: none; }
@@ -686,11 +739,17 @@ main h1.hero-name {
 
 /* ---------- Reduced motion: no movement at all ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  /* Movement is switched off. Gentle fades that do not move anything stay:
+     letters appearing (.c, colour only) and sections fading in (.reveal,
+     opacity only). Many computers have this setting on (e.g. Windows
+     "Animation effects" off), and those visitors previously saw no effects at
+     all (D-10). */
+  *:not(.c):not(.reveal), *::before, *::after {
     animation: none !important;
     transition: none !important;
   }
-  .reveal { opacity: 1; translate: none; }
+  .reveal { translate: none !important; }
+  .reveal.is-visible { transition: opacity 0.7s ease; transition-delay: calc(var(--i, 0) * 90ms); }
   .card, .card:hover { transform: none; }
   .magnetic, body::before, body::after, html::after { translate: none; }
   html::before { translate: calc(50vw - 560px) calc(18vh - 560px); }

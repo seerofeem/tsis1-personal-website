@@ -36,8 +36,10 @@
     '.contact-list > li'
   ].join(',');
 
+  // Reveal (opacity only under reduce motion) and the letter fade run for
+  // everyone: they do not move anything (D-10).
   function initReveal() {
-    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    if (!('IntersectionObserver' in window)) return;
 
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -122,7 +124,6 @@
   var CHAR_DELAY_CLASSES = 40;
 
   function charReveal(container) {
-    if (reduceMotion) return;
     var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
       acceptNode: function (node) {
         if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
@@ -180,7 +181,7 @@
   var charDraining = false;
 
   function queueCharReveal(el) {
-    if (reduceMotion || charQueue.indexOf(el) !== -1) return;
+    if (charQueue.indexOf(el) !== -1) return;
     charQueue.push(el);
     if (!charDraining) {
       charDraining = true;
@@ -212,7 +213,6 @@
     lastTyped = text;
 
     clearTimeout(typingTimer);
-    if (reduceMotion) { output.textContent = text; return; }
 
     var shown = 0;
     output.textContent = '';

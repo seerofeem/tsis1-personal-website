@@ -25,6 +25,7 @@
 | E9 | Interactive layer | Mouse-reactive background, text effects, beautiful font for the name | Unbounded font (self-hosted, OFL), spotlight, parallax, particle net, letter wave, scramble, magnetic buttons | Font coverage for Kazakh unknown; scramble on all card titles too noisy | Checked glyphs visually; limited scramble to section headings | TC-25 – TC-28 |
 | E10 | Bug fix + polish | Name/header shifts between pages; letter-appearing effect on all text | Diagnosis by measurement; character reveal | The cause was not the font but the scrollbar | `scrollbar-gutter: stable`; font preload; letter spans restored to plain text | TC-30, TC-31 |
 | E11 | Performance debugging | "lagging when I go between sections" | Measurement harness, 5 causes found and fixed | First attempt to measure in background tab gave 1 fps (throttling), headless gave no frames | Measured in a foreground tab; before/after numbers | TC-33 |
+| E12 | User feedback + feature | Friend sees no animations; contact logos in the top bar | Diagnosis (reduce-motion setting), new motion policy, logo links | Placement and Telegram username were unclear | Asked; placed at the top right after the languages | TC-35, TC-36 |
 
 ---
 
@@ -269,6 +270,19 @@ During the work it reported:
 > Final numbers on Education: 0 frames over 50 ms (was 16), 95th percentile 22 ms (was 78), no long tasks (was 3).
 
 **My evaluation:** This was proper debugging: measure, find the causes, fix, measure again. The agent first ruled out the network with real timing data. When its first two measurement methods were unreliable (a throttled background tab, and headless Chrome not running frames), it said so instead of reporting fake numbers, and built a harness that works. The fixes kept the design I chose but changed how each effect is drawn. The before/after numbers are in TC-33. It also wrote performance rules into AGENTS.md so future changes don't bring the lag back.
+
+---
+
+## E12 — Friend's feedback and contact logos
+**Prompt (exact):**
+> my friend cant see the animations in the site https://arsenbekeshov.freedev.app/education.html i sent him this link, also make contacts as a logo of platforms and on the top bar on the left of the page
+
+The agent's first reply (exact):
+> Before I change anything, two things to settle. The likely reason your friend sees no animations: the site switches everything off when the device asks for reduced motion. That's the Windows "Animation effects" setting, iPhone "Reduce Motion", Android "Remove animations", or a battery-saver mode. Your contact logos also need a few decisions.
+
+It asked about the friend's device (**Computer**), the reduced-motion policy (**Keep gentle fades**), the platforms (**GitHub, LinkedIn, Email, Telegram**) and the placement. I corrected myself: **"on the right top imean"**. It then asked where on the right exactly (**after the languages**), for my Telegram username (**@seerofeem**), and for permission to download the logos (**yes**).
+
+**My evaluation:** The agent connected my friend's report to a real browser setting instead of assuming a bug, and asked me before changing an accessibility rule. When my placement request was unclear (I wrote "left" but meant "right"), it asked instead of guessing. It downloaded only small CC0 logo files after I approved, checked them for scripts, and recorded the trademarks in the licence table.
 
 ---
 

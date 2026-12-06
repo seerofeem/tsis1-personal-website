@@ -93,6 +93,7 @@ Render them on https://mermaid.live or directly in GitHub, which renders Mermaid
 | System font stack (`system-ui, -apple-system, Segoe UI, Roboto, …`) | `style.css` | Fonts belong to OS vendors; nothing redistributed |
 | Mermaid syntax for diagrams | `docs/diagrams` | Mermaid is MIT; only the syntax is used |
 | Font **Unbounded** (The Unbounded Project Authors), variable woff2 subsets latin / cyrillic / cyrillic-ext, downloaded from the Fontsource CDN | `site/fonts/`, used for the name and headings | SIL Open Font License 1.1, licence file `site/fonts/OFL-Unbounded.txt` |
+| GitHub, LinkedIn and Telegram logos (SVG paths) from **Simple Icons** 16.40.0 | Header and Contact page, inline SVG | Simple Icons: CC0 1.0. The logos are trademarks of GitHub Inc., LinkedIn Corp. and Telegram FZ-LLC, used only to link to the author's own profiles. The email envelope icon was drawn for this site |
 | No third-party JS/CSS libraries | — | — |
 | Code written by the author with Claude Code (Anthropic) | `site/` | Released by the author under MIT |
 

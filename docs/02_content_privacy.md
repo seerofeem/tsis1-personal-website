@@ -37,6 +37,7 @@ No information or photograph about any other person is published, so no third-pa
 | Projects, work experience, skills | Public | Professional information already on CV / LinkedIn |
 | Email `arsbekeshov@gmail.com` | Public | Contact channel; spam risk accepted (see 2.5) |
 | LinkedIn and GitHub URLs | Public | Professional links |
+| Telegram username `@seerofeem` | Public | Contact channel chosen by the author; the phone number linked to the account stays hidden |
 | IELTS overall score 7.0, Huawei certificate | Public | Language test result and course, not university grades |
 | Hobbies (gym, competitive multiplayer games, AI) | Public | Author's choice |
 | Phone number | **Omitted** | Forbidden by brief; spam/fraud risk |
