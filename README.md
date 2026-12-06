@@ -1,0 +1,51 @@
+# Arsen Bekeshov — personal website (TSIS #01, Software Engineering, KBTU)
+
+A static personal website in **Kazakh, Russian and English**, built through a documented vibe-coding workflow and hosted on InfinityFree.
+
+- **Live site:** _https://&lt;subdomain&gt; — added after deployment_
+- **Author:** Arsen Bekeshov, KBTU, Computer Engineering & Software
+- **AI assistant used:** Claude Code (CLI), model Claude Opus 5.5
+
+## Structure
+```
+site/                 Deployable website (upload the contents of this folder to htdocs/)
+  *.html              Pages: index, education, projects, about, contact, 404
+  css/style.css       Single stylesheet (mobile-first, light/dark, reduced motion)
+  js/i18n.js          Language switcher + mobile menu (no dependencies)
+  i18n/{en,ru,kk}.json  All visible text, one dictionary per language
+  img/                Own photo (EXIF stripped) and favicon
+  .htaccess           HTTPS redirect, 404 page, UTF-8, security headers, caching
+docs/                 Engineering evidence: requirements, privacy, design, UML, tests, review, report
+  diagrams/*.mmd      Editable Mermaid sources (use-case, sequence, component)
+  evidence/           Screenshots
+tools/
+  check_i18n.py       Static checks: keys, translations, a11y basics, links, private data
+  viewport.html       Responsive test harness (fixed-width iframes)
+AGENTS.md             Instructions for AI coding agents working in this repository
+```
+
+## Commands
+```bash
+# Run locally (fetch() needs HTTP, file:// will not load the dictionaries)
+cd site && python -m http.server 8000      # open http://localhost:8000
+
+# Static checks (must print "OK: all checks passed.")
+python tools/check_i18n.py
+
+# Responsive harness: serve the repository root, then open
+python -m http.server 8001                 # http://localhost:8001/tools/viewport.html?src=/site/index.html&lang=kk&w=375,768
+```
+
+## Deployment (InfinityFree)
+1. Create a free InfinityFree account and a free subdomain. Enable the free SSL certificate in the control panel.
+2. Upload **the contents** of `site/` (including `.htaccess`) into `htdocs/` with the online File Manager or FTP (FileZilla).
+3. Open `https://<subdomain>` and run the deployed-site tests from `docs/06_testing.md`.
+
+## Adding or changing text
+1. Add the key with its text to **all three** files in `site/i18n/`.
+2. Put `data-i18n="key"` on the element, with the English text inline as a fallback.
+3. Run `python tools/check_i18n.py`.
+
+## Reused components and licences
+No third-party libraries, fonts or images are used. Fonts come from the visitor's system. Diagrams use Mermaid syntax (the Mermaid project is MIT-licensed; none of its code is included).
+Code: MIT licence (see `LICENSE`). Personal text and photo © 2026 Arsen Bekeshov, all rights reserved.
